@@ -268,8 +268,9 @@ footer .changes{margin:4px 0 0;padding:0;list-style:none}
   <section class="view" id="view"></section>
 
   <footer>
-    <p style="margin:0">Apartamentos Jaime y Jennifer · v1.0 · Última actualización: 20 dic 2026</p>
+    <p style="margin:0">Apartamentos Jaime y Jennifer · v1.1 · Última actualización: 20 dic 2026</p>
     <ul class="changes">
+      <li>v1.1 — 20 dic 2026 — Se agregaron 2 propuestas de Facebook (13 La Enramada · Lomas Country Club y 14 Casa frente a Paseo Interlomas); total 14 propuestas. Pendiente: un tercer enlace de Facebook quedó sin resolver y no se agregó.</li>
       <li>v1.0 — 20 dic 2026 — Sitio compartido para Jaime y Jennifer: cola personal por calificar, favoritos combinados, histórico con estados y ¿Llamamos?, con 6 departamentos y 6 casas en conjunto cerrado.</li>
     </ul>
   </footer>
@@ -341,7 +342,15 @@ var PROPS = [
   features:"Condominio de 15 casas con doble caseta; departamento independiente para visitas o familia.", link:null},
  {id:"castorena", n:12, name:"Casa Castorena 590", short:"12 Casa Castorena 590", zone:"Santa Fe", zoneLabel:"Santa Fe · Cuajimalpa", type:"casa",
   price:11500000, m2:271, rec:"4", estac:2, entry:"entry.1047100788", trato:"Sí", contact:null,
-  features:"Cuatro recámaras, vigilancia 24 h, cerca de Santa Fe.", link:null}
+  features:"Cuatro recámaras, vigilancia 24 h, cerca de Santa Fe.", link:null},
+ {id:"enramada", n:13, name:"La Enramada · Lomas Country Club", short:"13 La Enramada", zone:"Interlomas", zoneLabel:"Interlomas · Lomas Country Club", type:"depto",
+  price:9950000, m2:328.74, rec:"3", estac:3, entry:null, trato:"Por verificar", contact:"Sweet Home Bienes Raíces · 55 1855 0632", source:"Facebook",
+  features:"Terraza de 102.30 m²; 3 recámaras con baño (principal con vestidor), family, medio baño de visitas, sala-comedor con bar y salida a terraza, cocina equipada, cuarto de lavado y cuarto de servicio con baño y entrada independiente. Bodega, amenidades completas y vigilancia 24 h.",
+  link:"https://facebook.com/groups/1878242172196712/permalink/29923224137271806/"},
+ {id:"paseo-interlomas", n:14, name:"Casa frente a Paseo Interlomas", short:"14 Casa Paseo Interlomas", zone:"Interlomas", zoneLabel:"Interlomas · frente a Paseo Interlomas", type:"casa",
+  price:10600000, m2:290, m2note:"construcción", rec:"3", estac:3, entry:null, trato:"No confirmado", contact:"Ana Bravo · 55 1302 9415", source:"Facebook",
+  features:"Terreno de 260 m² en conjunto cerrado de 11 casas, remodelada con acabados de lujo. Principal con baño y vestidor, secundarias comparten baño; sala-comedor, family, terraza, cocina, área de lavado y cuarto de servicio. Doble caseta de vigilancia.",
+  link:"https://facebook.com/groups/464762796882394/permalink/41322537854011384/"}
 ];
 var PEOPLE = ["Jaime","Jennifer"];
 var CRM_LABELS = {nuevo:"Nuevo", visto:"Ya lo vimos", primer_contacto:"Primer contacto hecho",
@@ -522,8 +531,9 @@ function card(p, opts){
   var callTag = (callJ && callF) ? '<span class="tag call">Ambos: sí llamamos</span>'
               : callJ ? '<span class="tag call">Jaime: sí llamamos</span>'
               : callF ? '<span class="tag call">Jennifer: sí llamamos</span>' : "";
+  var sourceTag = p.source ? '<span class="tag crm">Nuevo · '+esc(p.source)+'</span>' : "";
   var contactHtml = p.contact
-    ? '<p class="contact">'+ICON.contact+'<span>Contacto: <strong>'+esc(p.contact)+'</strong> (trato directo)</span></p>'
+    ? '<p class="contact">'+ICON.contact+'<span>Contacto: <strong>'+esc(p.contact)+'</strong>'+(p.trato==="Sí" ? " (trato directo)" : "")+'</span></p>'
     : '<p class="contact">'+ICON.contact+'<span>Contacto: '+(p.link ? "en el listado, al hacer el primer contacto" : "por conseguir al primer contacto")+'</span></p>';
   var linkHtml = p.link
     ? '<a class="listing-link" href="'+esc(p.link)+'" target="_blank" rel="noopener">Ver listado original '+ICON.ext+'</a>'
@@ -550,7 +560,7 @@ function card(p, opts){
       '<div class="price-row"><span class="price">'+money(p.price)+'</span>'+perm2+'</div>'+
       (specs ? '<div class="specs">'+specs+'</div>' : '')+
       '<p class="features">'+esc(p.features)+'</p>'+
-      '<div class="meta-line">'+tratoTag+callTag+'<span class="tag crm">Estado: '+esc(crmLabel(p))+'</span></div>'+
+      '<div class="meta-line">'+sourceTag+tratoTag+callTag+'<span class="tag crm">Estado: '+esc(crmLabel(p))+'</span></div>'+
       contactHtml + linkHtml +
       '<div class="scores">'+scoreRow("Jaime",p)+scoreRow("Jennifer",p)+combinedHtml+'</div>'+
       rateHtml +
@@ -750,6 +760,9 @@ function sendRatings(){
   var fd = new FormData();
   fd.append(PERSON_ENTRY, state.person);
   PROPS.forEach(function(p){
+    /* Las propuestas nuevas de Facebook aún no tienen campo en el formulario
+       compartido: su calificación queda guardada en este dispositivo. */
+    if(!p.entry) return;
     fd.append(p.entry, ratingValue(rating(state.person,p.id)));
     if(llamamos(state.person,p.id) === true) fd.append(LLAMAMOS_ENTRY, p.short);
   });
