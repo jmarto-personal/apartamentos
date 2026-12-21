@@ -156,6 +156,75 @@ textarea::placeholder{color:var(--muted)}
 .drive-good b{color:var(--green)}
 footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.8rem}
 footer p{margin:4px 0}
+/* ===== v3.0 · Rediseño móvil tipo Stitch ===== */
+body{font-size:17px;padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+nav.toc{display:none}
+.panel[hidden]{display:none}
+.panel>section:first-child{margin-top:26px}
+.hero{padding-top:26px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 4px}
+@media(min-width:760px){.quick{grid-template-columns:repeat(4,1fr)}}
+.quick .q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.quick .q b{display:block;font-size:1.28rem;line-height:1.15;letter-spacing:-.01em}
+.quick .q span{color:var(--muted);font-size:.9rem}
+.quick .q.good{background:var(--green-soft);border-color:transparent}
+.quick .q.bad{background:var(--red-soft);border-color:transparent}
+.quick .q.wait{background:var(--amber-soft);border-color:transparent}
+details.more{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 18px}
+details.more summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px}
+details.more .chips{margin-top:2px}
+/* Slider de camionetas: una por pantalla, swipe con el dedo */
+#cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:6px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#cards::-webkit-scrollbar{display:none}
+#cards .card{flex:0 0 min(88vw,540px);scroll-snap-align:center}
+#cards .card img{aspect-ratio:16/10}
+.card .nophoto{aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--surface2);color:var(--muted);text-align:center;padding:20px}
+.card .nophoto b{font-size:1.6rem;color:var(--ink);letter-spacing:-.01em}
+.drive{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:12px;padding:10px 14px;font-weight:700}
+.drive .stars-static{color:var(--amber);letter-spacing:2px;font-size:1.15rem}
+.sliderbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.sliderbar .arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.3rem;cursor:pointer;flex:0 0 auto}
+.dots{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.dots button{width:11px;height:11px;min-height:11px;border-radius:50%;border:none;background:var(--line);padding:0;cursor:pointer}
+.dots button.on{background:var(--teal);transform:scale(1.35)}
+.slidename{text-align:center;color:var(--muted);font-weight:700;font-size:.92rem;margin-top:8px}
+/* Acordeones */
+section.acc>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 0;min-height:48px}
+section.acc>h2 .chev{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:1.05rem;transition:transform .25s}
+section.acc.closed>h2 .chev{transform:rotate(-90deg)}
+section.acc.closed>.acc-body{display:none}
+@media(prefers-reduced-motion:reduce){section.acc>h2 .chev{transition:none}html{scroll-behavior:auto}}
+/* Comparador 2 modelos */
+.vs{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:20px}
+.vs-selects{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.vs-selects select{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 10px;font-weight:700;min-height:52px}
+.vs-badge{width:42px;height:42px;border-radius:50%;background:var(--teal);color:var(--teal-ink);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.vs-head{display:grid;grid-template-columns:26% 37% 37%;gap:0;margin-top:16px}
+.vs-head div{font-weight:800;font-size:1.02rem;line-height:1.25;padding:10px}
+.vs-head div:first-child{padding-left:0;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.vs-row{display:grid;grid-template-columns:26% 37% 37%;border-top:1px solid var(--line)}
+.vs-row div{padding:10px;font-size:.95rem;font-weight:600;overflow-wrap:anywhere}
+.vs-row div:first-child{padding-left:0;color:var(--muted);font-weight:700;font-size:.88rem}
+.vs-row div+div{border-left:1px solid var(--line)}
+/* Navegación inferior fija */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);
+  padding:8px 6px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));box-shadow:0 -8px 28px rgba(0,0,0,.10)}
+.bottomnav .inner{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.bottomnav button{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 2px 6px;border-radius:14px;color:var(--muted);font-size:.78rem;font-weight:700;min-height:56px}
+.bottomnav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bottomnav button.on{color:var(--teal);background:var(--surface2)}
+@media(min-width:900px){.bottomnav{left:50%;right:auto;transform:translateX(-50%);bottom:18px;border:1px solid var(--line);border-radius:22px;width:min(760px,94vw)}}
+@media(max-width:560px){
+  .wrap{padding:0 14px 40px}
+  .quote .qrow{flex-direction:column;gap:2px}
+  .quote .qrow dd{text-align:left}
+  .attr .row{flex-direction:column;gap:2px}
+  .attr .row .v{text-align:left}
+  .calc-grid{grid-template-columns:1fr}
+  .results{grid-template-columns:1fr}
+  .when{flex-basis:84px}
+}
 </style>
 </head>
 <body>
@@ -164,9 +233,17 @@ footer p{margin:4px 0}
 <header class="hero">
   <div class="kicker">Jaime &amp; Jennifer · Decisión en familia</div>
   <h1>Nuestras camionetas favoritas</h1>
+  <div class="quick">
+    <div class="q good"><b>BYD Atto 8 · 5/5</b><span>Manejada increíble · 152 km eléctricos NEDC</span></div>
+    <div class="q bad"><b>CX-90 2026 · 3/5</b><span>MHEV semi descalificada por manejo</span></div>
+    <div class="q wait"><b>CX-90 2027 PHEV</b><span>Pendiente de prueba · sin nota heredada</span></div>
+    <div class="q wait"><b>BYD Ti7 · 7 plazas</b><span>Llega a México a mediados de 2027</span></div>
+  </div>
+  <p style="margin-top:14px">Desliza las camionetas con el dedo en <b>Camionetas</b>, enfrenta dos en <b>Comparar</b> y revisa cotizaciones en <b>Números</b>. Todo lo demás sigue aquí, en menús.</p>
   <p>Seis candidatas de 7 plazas (casi todas) para reemplazar el Kia, con <b>las dos Mazda contadas por separado</b>: la <b>CX-90 2027 Signature PHEV</b> vista pero todavía <b>pendiente de prueba de manejo, sin nota heredada</b>, y la <b>CX-90 2026 Signature MHEV</b> ya manejada —<b>3 de 5, semi descalificada</b> porque no les encantó—. Además, las dos Toyota ya vistas en Santa Fe, la BYD Atto 8 DM-p ya manejada —increíble, 5 de 5— y la Hyundai Palisade que todavía falta ver en persona. Aquí comparamos precio, tercera fila, potencia, consumo, autonomía eléctrica y cuánto saldría en cash contra leasing.</p>
   <div class="chips">
-    <span class="chip"><b>6</b> candidatas · Mazda cuenta doble: 2026 y 2027 por separado</span>
+    <span class="chip"><b>6</b> candidatas hoy + <b>BYD Ti7</b> de 7 plazas que llega a mediados de 2027 · Mazda cuenta doble: 2026 y 2027 por separado</span>
+    <span class="chip alert"><b>BYD Ti7:</b> la de 2 filas ya está en México ($1,180,000); la de 3 filas llega a mediados de 2027, confirmado por BYD</span>
     <span class="chip"><b>3</b> vistas: Grand Highlander · 4Runner · CX-90 PHEV</span>
     <span class="chip"><b>1</b> por ver: Palisade</span>
     <span class="chip"><b>BYD Atto 8 manejada: 5/5</b> · increíble · 152 km eléctricos NEDC · $1,199,800 por confirmar</span>
@@ -215,6 +292,7 @@ footer p{margin:4px 0}
     <li><div class="when">Semi descalificada</div><div class="what"><b>Mazda CX-90 2026 MHEV manejada: 3 de 5</b><span>Impresión de Jaime y Jennifer (20 dic 2026): poco pique, el acelerador no jala como su Honda CR-V actual, se siente pesada y suena mucho; la sensación de manejo no les encantó a ninguno de los dos. <b>Queda semi descalificada por su prueba de conducción</b>: solo volvería a la pelea si el bono de cierre de año y los números de leasing de mañana fueran extraordinarios. Es un modelo aparte de la 2027.</span></div></li>
     <li><div class="when">Pendiente prueba</div><div class="what"><b>Mazda CX-90 2027 PHEV: toca ver su prueba de conducción</b><span>La enchufable (323 hp, desde $1,119,900) <b>no hereda el 3/5 de la 2026</b>: arranca sin nota y se juzga por su propia prueba, donde la respuesta eléctrica debería cambiar el jalón. Mañana llegan sus números de leasing a 48 meses, separados de los de la 2026, para compararla contra B, C, D y E.</span></div></li>
     <li><div class="when">Manejada · 5/5</div><div class="what"><b>BYD Atto 8 DM-p manejada: increíble, 5 de 5</b><span>La prueba de manejo fue increíble para Jaime y Jennifer: <b>5/5</b>, la mejor sensación del grupo hasta ahora. PHEV enchufable AWD de 7 plazas, 152 km eléctricos NEDC, 1,030 km combinados NEDC, 0–100 km/h en 4.9 s y batería de 35.6 kWh. Precio conocido de $1,199,800, por confirmar en agencia, y números de leasing a 48 meses pendientes. Falta confirmar dónde se cargaría y los anclajes ISOFIX de la 3ª fila.</span></div></li>
+    <li><div class="when">Mediados 2027</div><div class="what"><b>BYD Ti7 de 7 plazas: llega a México</b><span>Confirmado por BYD: la Ti7 de 2 filas ya se vende en México en $1,180,000, pero la de <b>3 filas / 7 plazas llega a mediados de 2027</b>. Es PHEV enchufable de 349 hp y 465 lb-ft, 115 km eléctricos NEDC, 5,016 × 1,995 × 1,865 mm: tamaño parecido a la Atto 8 pero 10.5 cm más alta. Precio y cabina de la 3 filas por confirmar. Ficha completa en «Camionetas». Si la compra no urge, es candidata a esperar; si urge, no entra en la decisión de ahora.</span></div></li>
     <li><div class="when">Por agendar</div><div class="what"><b>Ver Hyundai Palisade</b><span>Agendar la Palisade con prueba de manejo; es la única candidata que todavía falta ver.</span></div></li>
     <li><div class="when">Recibida</div><div class="what"><b>Segunda cotización: CA Soluciones Financieras</b><span>Arrendamiento puro a 48 meses, también del grupo de la agencia, ya cargada en «Cotizaciones de leasing» con veredicto. Con Jazmín platicamos cuánto podemos deducir del carro y si las rentas administrativas se pueden deducir, y cómo lo ve; también si el seguro va incluido o aparte.</span></div></li>
     <li><div class="when">Recibida</div><div class="what"><b>Cotización C: Toyota Financial 48 meses, pero de 4Runner</b><span>Jaime esperaba la de Toyota a 4 años de la Grand Highlander; la que llegó es arrendamiento puro a 48 meses de la 4Runner HEV 2027 Limited ($33,523.24/mes). Ya está cargada como cotización C.</span></div></li>
@@ -228,15 +306,31 @@ footer p{margin:4px 0}
 
 <section id="favoritas">
   <h2>Las favoritas</h2>
-  <p class="sub">Califíquenlas cada quien con estrellas y dejen notas de la visita. Las calificaciones y notas viven en esta sesión; al final pueden copiar el resumen para compartirlo.</p>
+  <p class="sub">Una por pantalla: <b>deslicen con el dedo</b> para pasar de camioneta. Califíquenlas cada quien con estrellas y dejen notas de la visita; viven en esta sesión y al final pueden copiar el resumen para compartirlo.</p>
   <div class="cards" id="cards"></div>
+  <div class="sliderbar">
+    <button class="arrow" id="prevCar" type="button" aria-label="Camioneta anterior">‹</button>
+    <div class="dots" id="carDots"></div>
+    <button class="arrow" id="nextCar" type="button" aria-label="Camioneta siguiente">›</button>
+  </div>
+  <div class="slidename" id="slideName"></div>
   <div class="leader" id="leader">Todavía sin calificaciones: en cuanto Jaime y Jennifer pongan estrellas, aquí aparece la favorita de los dos.</div>
 </section>
 
 <section id="comparativa">
   <h2>Comparativa lado a lado</h2>
   <p class="sub">La diferencia clave: la Grand Highlander es familiar de tres filas e híbrida eficiente; la 4Runner es body-on-frame de 5 plazas en México, más todoterreno y con consumo de ciudad mucho mayor; la CX-90 Signature PHEV ofrece hasta 42 km en modo eléctrico y la BYD Atto 8 DM-p declara 152 km eléctricos NEDC —cifra de ciclo optimista—; ambas, por enchufables, van con el tope fiscal mayor de $285/día. En manejo ya hay dos notas reales: <b>BYD 5/5</b> y <b>CX-90 2026 MHEV 3/5 (semi descalificada)</b>; la <b>CX-90 2027 PHEV sigue pendiente de prueba y sin nota</b>. Cada Mazda tiene su propio renglón en todas las tablas de abajo.</p>
-  <div class="compare" id="compare"></div>
+  <div class="vs">
+    <div class="vs-selects">
+      <select id="vsA" aria-label="Primera camioneta a comparar"></select>
+      <div class="vs-badge">VS</div>
+      <select id="vsB" aria-label="Segunda camioneta a comparar"></select>
+    </div>
+    <div id="vsOut"></div>
+  </div>
+  <details class="more"><summary>Ver todas las candidatas, atributo por atributo</summary>
+  <div class="compare" id="compare" style="margin-top:14px"></div>
+  </details>
 </section>
 
 
@@ -682,6 +776,45 @@ footer p{margin:4px 0}
     </article>
   </div>
   <div class="leader" style="margin-top:20px"><b>Clave fiscal de la BYD: al ser híbrida enchufable (PHEV), entra al tope mayor, igual que la CX-90 PHEV.</b> La renta deducible de referencia es <b>$285/día</b> (≈ $8,550/mes) contra los $200/día (≈ $6,000/mes) de la Grand Highlander, la 4Runner HEV y la CX-90 MHEV, y si se compra, la inversión deducible máxima es <b>$250,000</b> contra $175,000. Es otro punto para platicar con Jazmín cuando lleguen sus números: cuánto podemos deducir con cada enchufable y cómo lo ve.</div>
+</section>
+
+<section id="ti7">
+  <h2>BYD Ti7 · la de 3 filas llega a mediados de 2027</h2>
+  <p class="sub">La que faltaba: la <b>BYD Ti7 de 2 filas ya llegó a México</b> y se vende en <b>$1,180,000</b>, pero la de <b>3 filas / 7 plazas todavía no</b>: BYD confirmó que llega a México a <b>mediados de 2027</b>. Es híbrida enchufable (PHEV), así que cuando llegue entraría al tope fiscal mayor de $285/día como la Atto 8 y la CX-90 PHEV. Precio de la versión de 7 plazas: por anunciar.</p>
+  <div class="drive-good"><b>En corto:</b> tamaño de Atto 8 pero más alta y con forma más cuadrada. Si la decisión puede esperar a mediados de 2027, es candidata seria; si la camioneta se necesita ahora, queda fuera y la pelea sigue entre las seis de hoy.</div>
+  <div class="quotes">
+    <article class="quote">
+      <span class="badge porver">Llega mediados 2027 · 7 plazas</span>
+      <h3>Motor y autonomía</h3>
+      <p class="meta">PHEV enchufable · La de 2 filas ya está en México en $1,180,000</p>
+      <div class="rentbig">349 hp <small>465 lb-ft de torque · 0–100 km/h en 5.3 s</small></div>
+      <dl>
+        <div class="qrow"><dt>Autonomía eléctrica</dt><dd>115 km NEDC</dd></div>
+        <div class="qrow"><dt>Autonomía combinada</dt><dd>1,015 km NEDC</dd></div>
+        <div class="qrow"><dt>Batería</dt><dd>26.6 kWh</dd></div>
+        <div class="qrow"><dt>0–100 km/h</dt><dd>5.3 s</dd></div>
+        <div class="qrow"><dt>Precio 2 filas en México hoy</dt><dd>$1,180,000</dd></div>
+        <div class="qrow"><dt>Precio 7 plazas</dt><dd class="tbd">Por anunciar · llega mediados de 2027</dd></div>
+      </dl>
+      <p class="note" style="margin-top:14px">Ojo con el NEDC: es un ciclo optimista, igual que en la Atto 8; en uso real la autonomía eléctrica será menor. Aun así, 115 km NEDC con batería de 26.6 kWh la pone entre la CX-90 PHEV (42 km) y la Atto 8 (152 km NEDC) en modo eléctrico, y su torque de 465 lb-ft promete el mismo jalón inmediato que les encantó de la BYD (5/5).</p>
+    </article>
+    <article class="quote">
+      <span class="badge vista">Tamaño y cabina</span>
+      <h3>Qué tan grande es</h3>
+      <p class="meta">5,016 × 1,995 × 1,865 mm · distancia entre ejes 2,920 mm</p>
+      <dl>
+        <div class="qrow"><dt>Largo × ancho × alto</dt><dd>5,016 × 1,995 × 1,865 mm</dd></div>
+        <div class="qrow"><dt>Huella (largo × ancho)</dt><dd>10.01 m²</dd></div>
+        <div class="qrow"><dt>Distancia entre ejes</dt><dd>2,920 mm</dd></div>
+        <div class="qrow"><dt>Cajuela versión 2 filas</dt><dd>890 l</dd></div>
+        <div class="qrow"><dt>Cajuela con 3ª fila arriba</dt><dd class="tbd">Por confirmar · bajará mucho desde los 890 l</dd></div>
+        <div class="qrow"><dt>Piernas / cabeza 3ª fila</dt><dd class="tbd">Por confirmar en la versión 7 plazas</dd></div>
+        <div class="qrow"><dt>Sillas de bebé 3ª fila</dt><dd class="tbd">ISOFIX y correa por confirmar</dd></div>
+      </dl>
+      <p class="note" style="margin-top:14px"><b>Para entender el tamaño:</b> de largo y ancho es prácticamente la Atto 8 (5,040 × 1,996 mm, huella 10.06 m² contra 10.01 m² de la Ti7), pero es <b>105 mm más alta</b> (1,865 vs. 1,760 mm) y de forma más cuadrada, tipo todoterreno. Esa altura extra suele traducirse en más espacio para la cabeza y una tercera fila menos castigada, aunque su distancia entre ejes es 30 mm menor (2,920 vs. 2,950 mm). La cajuela de 890 l es de la versión de 2 filas: con la tercera fila instalada caerá a un rango parecido al de las demás (la Atto 8 guarda 270 l, la CX-90 423 l y la Grand Highlander ~583 l); el dato exacto y el espacio de piernas/cabeza atrás se confirman cuando BYD publique la ficha de la 7 plazas.</p>
+    </article>
+  </div>
+  <div class="leader"><b>¿Esperarla o no?</b> La Ti7 de 7 plazas llega a <b>mediados de 2027</b>, más de medio año después de esta decisión. A favor de esperar: pique eléctrico tipo Atto 8 (465 lb-ft, 5.3 s), 115 km eléctricos NEDC, cabina alta y tope fiscal de enchufable ($285/día). En contra: precio desconocido, cabina de 3 filas sin confirmar y medio año sin camioneta nueva. Queda anotada como candidata futura; la decisión de ahora sigue entre las seis actuales.</div>
 </section>
 
 <section id="consumo">
@@ -1131,8 +1264,8 @@ footer p{margin:4px 0}
     <p class="note">Supuestos: la renta se estima como depreciación (precio − enganche − residual) entre el plazo, más cargo financiero sobre el saldo promedio. No incluye seguro, mantenimiento, comisión por apertura ni tenencia, ni el depósito en garantía de la cotización D ($62,319.78); en renting la recompra del Kia normalmente se aplica como parte del enganche. Para la Grand Highlander las cifras buenas a 48 meses son la D de Toyota Financial y la B de CA Soluciones de arriba; para los demás modelos, confirmar bono de la 4Runner, tasa y residual en su cotización.</p>
   </div>
 
-  <h3 style="margin:26px 0 4px">Las seis con los mismos supuestos</h3>
-  <p class="sub" style="margin-bottom:12px">Cash neto (precio − bono − recompra + gastos) y renta mensual estimada de cada candidata, con la CX-90 2027 PHEV (pendiente de prueba) y la CX-90 2026 MHEV (semi descalificada, antes de bono) como modelos separados.</p>
+  <h3 style="margin:26px 0 4px">Todas con los mismos supuestos</h3>
+  <p class="sub" style="margin-bottom:12px">Cash neto (precio − bono − recompra + gastos) y renta mensual estimada de cada candidata, con la CX-90 2027 PHEV (pendiente de prueba) y la CX-90 2026 MHEV (semi descalificada, antes de bono) como modelos separados, y la BYD Ti7 con el precio de referencia de la versión de 2 filas.</p>
   <div class="allmodels" id="allModels"></div>
 
   <div class="copybar">
@@ -1142,11 +1275,19 @@ footer p{margin:4px 0}
 </section>
 
 <footer>
-  <p><b>v2.3</b> · Última actualización: 20 dic 2026, 17:54</p>
-  <p>Control de cambios — v2.3 (20 dic 2026): las dos Mazda quedan separadas como modelos distintos en todo el tablero: CX-90 2026 Signature MHEV con su propia tarjeta, renglones de comparativa, entrada en calculadora, lugares en rankings de tamaño/pique/sillas y líneas del resumen, marcada semi descalificada por su prueba de manejo de 3/5 (poco pique, pesada, suena mucho); CX-90 2027 Signature PHEV con tarjeta, renglones, calculadora y rankings propios, pendiente de prueba de conducción y sin heredar el 3/5. El tablero pasa de cinco a seis candidatas. v2.2 (20 dic 2026): sección nueva «Pique: el jalón inmediato al arrancar» respondiendo qué variable mirar: torque, rpm a las que llega, torque por tonelada y 0–100, contra hp como empuje ya en velocidad. Referencia su Honda CR-V híbrida (204 hp, 247 lb-ft @0–2,000 rpm eléctrico, 1,736 kg, 142 lb-ft/t, 0–100 7.8 s) vs. CX-90 MHEV 2026 (340 hp, 369 lb-ft @2,000–4,500, 2,239 kg, 165 lb-ft/t pero turbo lag + caja de 8: por eso se sintió floja, 3/5), CX-90 PHEV 2027 (323 hp, 369 lb-ft, 2,373 kg, 156 lb-ft/t con empuje eléctrico desde 0, por probar), BYD Atto 8 (eléctricos 200+200 kW, 315+360 Nm, 2,650 kg, ~188 lb-ft/t, 0–100 4.9 s, 5/5), Grand Highlander (245 hp, ~116 hp/t, 0–60 mph ~7.8 s, sin torque combinado comparable), 4Runner i-FORCE MAX (326 hp, 465 lb-ft @1,700, ~191 lb-ft/t) y Palisade híbrida (329 hp, 339 lb-ft combinados, 2,284 kg, ~148 lb-ft/t). Ranking esperado de pique, cómo probar igual en cada manejo, ojo con modo Sport/carga de batería y efecto de la altura de Santa Fe. Chip y enlace en el índice. v2.1 (20 dic 2026): pruebas de manejo anotadas en hero, plan, tarjetas, comparativa, fichas y resumen: BYD Atto 8 manejada increíble, 5/5; Mazda CX-90 3/5. Sección nueva «Tamaño real y sillas de bebé» con fichas/brochures de México priorizados (CX-90, Atto 8) y datos versión México para las demás: explicación de huella m², volumen caja m³, litros de cajuela y volumen de pasajeros; GH 5,116×1,989×1,781 mm, huella 10.18 m², caja 18.12 m³, pasajeros 153.3 ft³=4,341 l, cajuela tras 3ª ~583 l, piernas 2ª/3ª 1,003/851 mm, cabeza 3ª 945 mm; CX-90 5,100×2,157 con espejos×1,750 mm, huella 11.00 m² inflada por espejos, cajuela 423/1,133/2,101 l, piernas 1,000/773 mm, cabeza 3ª 935 mm; Atto 8 5,040×1,996×1,760 mm, huella 10.06 m², cajuela 270/960/1,960 l; 4Runner ≈4,950×1,980×1,925 mm, 5 plazas México; Palisade ≈5,060×1,980×1,750 mm por confirmar México. Ranking: GH la más grande útil. Sillas de bebé: 2ª fila sí en todas; 3ª fila solo GH confirmada con correas de sujeción y LATCH exteriores en 2ª; CX-90 y Atto 8 ISOFIX sin detalle de fila en ficha, 3ª por confirmar en agencia/manual; acceso con silla instalada, capitán con pasillo vs. banca. v2.0 (20 dic 2026): impresión de manejo de Jaime y Jennifer de la Mazda CX-90 2026 MHEV: no les encantó a ninguno de los dos, poco pique, el acelerador no jala como su Honda CR-V actual, se siente pesada y suena mucho; la MHEV queda marcada en baja prioridad en hero, plan, tarjeta, ficha, comparativa, calculadora y resumen. Pendiente probar la CX-90 2027 PHEV enchufable para sentir si la respuesta eléctrica cambia esa sensación. v1.9 (20 dic 2026): BYD identificada como Atto 8 DM-p con ficha recibida (PHEV enchufable AWD, 7 pasajeros 2+3+2; autonomía eléctrica 152 km NEDC y combinada 1,030 km NEDC, con aclaración de que NEDC es un ciclo optimista y la cifra real será menor; 0–100 km/h en 4.9 s; batería 35.6 kWh, carga DC 30–80% en 20 min, cargador de pared 7 kW, V2L; motores eléctricos delantero 200 kW/315 Nm y trasero 200 kW/360 Nm, motor de gasolina 110 kW; suspensión DiSus-C; 5,040 × 1,996 × 1,760 mm, entre ejes 2,950 mm, peso en vacío 2,650 kg, tanque 60 l, cajuela 270/960/1,960 l; pantalla 15.6", DiSound 21 bocinas, masaje/ventilación/calefacción, HUD 26"). Precio conocido $1,199,800 por confirmar en agencia y números de leasing pendientes. Tarjeta, comparativa, plan, consumo, cotizaciones, fiscal (PHEV: tope $285/día, inversión $250,000), preguntas para Jazmín, calculadora y resumen actualizados; sección nueva «Ficha: BYD Atto 8 DM-p» con comparativa de enchufables contra la CX-90 Signature PHEV (152 km NEDC vs. 42 km eléctricos, con la advertencia de ciclos distintos). v1.8 (20 dic 2026): Mazda CX-90 2027 Signature PHEV vista en Mazda Santa Fe, con ficha oficial completa (desde $1,119,900 con IVA e ISAN; 2.5L e-SKYACTIV PHEV enchufable, 323 hp @ 6,000 rpm, torque 369 lb-ft @ 4,000 rpm, i-ACTIV AWD, automática de 8 velocidades, modo EV hasta 42 km, carga al 70% en 1.5 h, cargador dual 120/240V; rendimiento de laboratorio 24.9 ciudad / 37.2 carretera / 30.5 combinado km/l y CO₂ 77.1 g/km, con aclaración de que en un PHEV depende de cargar diario y no se compara directo contra EPA; capitán en 2ª fila, 3ª abatible 60/40, piel nappa, techo panorámico, Bose 12 bocinas, pantalla 12.3", cámara 360°, i-Activsense; 5,100 × 2,157 × 1,750 mm, 2,373 kg en vacío, tanque 70 l, cajuela 423/1,133/2,101 l, piernas 3ª fila 773 mm). Tarjeta y comparativa actualizadas (incluye torque y autonomía eléctrica), sección nueva «Ficha oficial CX-90», clave fiscal PHEV (tope de renta $285/día vs. $200 de las HEV; inversión deducible $250,000 vs. $175,000) en hero, fiscal y preguntas para Jazmín, y números de leasing de la CX-90 pendientes para mañana. En la misma v1.8 se agrega la CX-90 2026 Signature MHEV (3.3L Turbo e-SKYACTIV-G MHEV 48V, 340 hp, 369 lb-ft, AWD, 8 velocidades; laboratorio 11.1 ciudad / 16.7 carretera / 13.1 combinado km/l, CO₂ 179.5 g/km; banca 60/40 de 7 plazas o capitán de 6, $1,011,900 de ficha en ambas, precio variable y bono de cierre de año 2026 por confirmar; 2,239 kg en vacío, tanque 74 l) con comparativa directa PHEV 2027 $1,119,900 enchufable 323 hp tope $285/día vs. MHEV 2026 $1,011,900 340 hp tope $200/día, diferencia de $108,000 antes del bono. v1.7 (20 dic 2026): enfoque principal solo en renting a 48 meses (B, C, D y E); la cotización A de 36 meses queda archivada como referencia secundaria y sale de tablas, veredictos, calculadora (precargada con la D a 48 meses) y resumen. Lenguaje fiscal suavizado en todo el tablero y en las preguntas para Jazmín: «¿cuánto podemos deducir del carro y si las rentas administrativas se pueden deducir, y cómo lo ves?», con lo que Jazmín contó de su Toyota buscando una deducción más cercana al 100% de esos gastos y la comparación Toyota Financial Services vs. CA Soluciones en ese terreno. Plan actualizado: Jaime en camino a Mazda Santa Fe (Mario Pani 400) a ver la CX-90. v1.6 (20 dic 2026): cotización E real de CA Soluciones Financieras, arrendamiento puro a 48 meses para la 4Runner Limited 2026 HEV de 5 ocupantes ($1,181,700 con IVA / $1,018,706.90 sin IVA, CF-7913-201226, $37,588.77/mes = renta $25,923.29 + rentas administrativas $6,480.82 + IVA $5,184.66, 80,000 km, gran total inicial $96,285.90, residual $254,676.72 sin IVA) con totales (devolución neta $1,862,958; compra $2,158,383), nota de precio $85,300 menor que la 4Runner 2027 de la C por confirmar (posible bono/modelo 2026), comparativa C vs. E al mismo plazo (devolviendo gana C; comprando gana E en bruto y más en neto solo si los rentas administrativas deducen), tablas fiscales actualizadas con la E y sección «Preguntas para Jazmín mañana» solo de temas fiscales con tres escenarios (Looplife, Jaime persona física con actividad empresarial 612 con salario o factura desde Looplife, y título personal) y cierre con ranking neto a 36/48 meses. v1.5 (20 dic 2026): cotización D real de Toyota Financial Services a 48 meses para la Grand Highlander 2027 Limited AWD ($1,132,000, $31,159.89/mes, desembolso $93,479.15, depósito $62,319.78, EVM $520,720/46%, CAT 15.1%, seguro HDI $2,382.80/mes) con totales (devolución neta $1,526,834; compra $2,047,554) y comparativa a mismo plazo contra la B de CA Soluciones ($4,575.23/mes menos; devolución $245,079 más barata aun con beneficio fiscal; compra empatada en bruto y B ~$128,681 más barata en neto solo si los rentas administrativas deducen, por confirmar con Jazmín); tablas fiscales actualizadas con la D y veredicto final por escenario (A cambiar a 3 años, D devolver a 4, B quedársela con deducibilidad confirmada). v1.4 (20 dic 2026): sección «Consumo real: Grand Highlander vs. 4Runner» con cifras EPA, CONUEE y pruebas independientes enlazadas (AutoIQ, Hispanic Motor Press, El Informador; GreenCars), costo anual de gasolina a 20,000 km y $23.70/l (~$31,000 GH vs. ~$48,000–$53,000 4Runner) y veredicto; potencia y consumo actualizados en tarjetas y comparativa (GH 245 hp/15.3 km/l ciudad, 4Runner 326 hp/9.4–9.8 km/l combinado). v1.3 (20 dic 2026): sección fiscal Looplife vs. título personal (tope $200/día LISR 28-XIII, $285 solo eléctrico/PHEV/hidrógeno, inversión máx. $175,000 al 25% anual, IVA proporcional, rentas administrativas fuera del tope por confirmar con Jazmín/contador, deducible e ISR 30% estimados A vs. B vs. C; no es asesoría fiscal cerrada) y cotización C real de Toyota Financial Services a 48 meses para la 4Runner HEV 2027 Limited ($1,267,000, $33,523.24/mes, EVM $582,820, CAT 15.1%), marcada como 4Runner y no Grand Highlander; pendientes la Toyota 48 meses de Grand Highlander y la cotización personal. v1.2 (20 dic 2026): cotización B real de CA Soluciones Financieras (arrendamiento puro a 48 meses, CF-29124-201226) con totales, comparativa A vs. B y veredicto; nota de deducibilidad de rentas administrativas por confirmar con Jazmín. v1.1 (20 dic 2026): cotización real de Toyota Financial Services (Arrendamiento Puro, Grand Highlander 2027 Limited AWD, folio T3236621 B) con totales a 36 meses, espacio comparativo para la segunda cotización de leasing de otra empresa del grupo y calculadora precargada con esos valores. v1.0 (20 dic 2026): tablero inicial con las 5 favoritas, plan de acción, comparativa y calculadora cash vs. leasing. Precios de lista en MXN por confirmar en cotización; PDFs de Toyota, precio/leasing de la BYD y visita a la Palisade pendientes.</p>
+  <p><b>v3.0</b> · Última actualización: 20 dic 2026, 18:05</p>
+  <p>Control de cambios — v3.0 (20 dic 2026): rediseño móvil completo estilo Stitch: navegación inferior fija con 5 menús (Resumen, Camionetas, Comparar, Números, Fiscal), camionetas como slider horizontal con snap —una tarjeta por pantalla, swipe con el dedo, puntos indicadores y flechas—, foto grande y calificación de manejo visible en cada tarjeta, comparador de 2 modelos lado a lado con selectores, secciones colapsables tipo acordeón, tipografía más grande y sin tablas anchas en móvil; todo el contenido y los datos anteriores se mantienen. Se agrega la BYD Ti7: la de 2 filas ya está en México en $1,180,000 y la de 3 filas/7 plazas llega a mediados de 2027 confirmado por BYD; PHEV 349 hp, 465 lb-ft, 115 km eléctricos NEDC, 1,015 km combinados NEDC, 0–100 en 5.3 s, batería 26.6 kWh, 5,016×1,995×1,865 mm, ejes 2,920 mm, huella 10.01 m², cajuela 890 l en 2 filas; cabina de 3 filas (cajuela, piernas/cabeza, ISOFIX) por confirmar; tamaño similar a la Atto 8 pero 105 mm más alta. Entra al slider, al comparador, a la calculadora (precio de referencia) y al resumen. v2.3 (20 dic 2026): las dos Mazda quedan separadas como modelos distintos en todo el tablero: CX-90 2026 Signature MHEV con su propia tarjeta, renglones de comparativa, entrada en calculadora, lugares en rankings de tamaño/pique/sillas y líneas del resumen, marcada semi descalificada por su prueba de manejo de 3/5 (poco pique, pesada, suena mucho); CX-90 2027 Signature PHEV con tarjeta, renglones, calculadora y rankings propios, pendiente de prueba de conducción y sin heredar el 3/5. El tablero pasa de cinco a seis candidatas. v2.2 (20 dic 2026): sección nueva «Pique: el jalón inmediato al arrancar» respondiendo qué variable mirar: torque, rpm a las que llega, torque por tonelada y 0–100, contra hp como empuje ya en velocidad. Referencia su Honda CR-V híbrida (204 hp, 247 lb-ft @0–2,000 rpm eléctrico, 1,736 kg, 142 lb-ft/t, 0–100 7.8 s) vs. CX-90 MHEV 2026 (340 hp, 369 lb-ft @2,000–4,500, 2,239 kg, 165 lb-ft/t pero turbo lag + caja de 8: por eso se sintió floja, 3/5), CX-90 PHEV 2027 (323 hp, 369 lb-ft, 2,373 kg, 156 lb-ft/t con empuje eléctrico desde 0, por probar), BYD Atto 8 (eléctricos 200+200 kW, 315+360 Nm, 2,650 kg, ~188 lb-ft/t, 0–100 4.9 s, 5/5), Grand Highlander (245 hp, ~116 hp/t, 0–60 mph ~7.8 s, sin torque combinado comparable), 4Runner i-FORCE MAX (326 hp, 465 lb-ft @1,700, ~191 lb-ft/t) y Palisade híbrida (329 hp, 339 lb-ft combinados, 2,284 kg, ~148 lb-ft/t). Ranking esperado de pique, cómo probar igual en cada manejo, ojo con modo Sport/carga de batería y efecto de la altura de Santa Fe. Chip y enlace en el índice. v2.1 (20 dic 2026): pruebas de manejo anotadas en hero, plan, tarjetas, comparativa, fichas y resumen: BYD Atto 8 manejada increíble, 5/5; Mazda CX-90 3/5. Sección nueva «Tamaño real y sillas de bebé» con fichas/brochures de México priorizados (CX-90, Atto 8) y datos versión México para las demás: explicación de huella m², volumen caja m³, litros de cajuela y volumen de pasajeros; GH 5,116×1,989×1,781 mm, huella 10.18 m², caja 18.12 m³, pasajeros 153.3 ft³=4,341 l, cajuela tras 3ª ~583 l, piernas 2ª/3ª 1,003/851 mm, cabeza 3ª 945 mm; CX-90 5,100×2,157 con espejos×1,750 mm, huella 11.00 m² inflada por espejos, cajuela 423/1,133/2,101 l, piernas 1,000/773 mm, cabeza 3ª 935 mm; Atto 8 5,040×1,996×1,760 mm, huella 10.06 m², cajuela 270/960/1,960 l; 4Runner ≈4,950×1,980×1,925 mm, 5 plazas México; Palisade ≈5,060×1,980×1,750 mm por confirmar México. Ranking: GH la más grande útil. Sillas de bebé: 2ª fila sí en todas; 3ª fila solo GH confirmada con correas de sujeción y LATCH exteriores en 2ª; CX-90 y Atto 8 ISOFIX sin detalle de fila en ficha, 3ª por confirmar en agencia/manual; acceso con silla instalada, capitán con pasillo vs. banca. v2.0 (20 dic 2026): impresión de manejo de Jaime y Jennifer de la Mazda CX-90 2026 MHEV: no les encantó a ninguno de los dos, poco pique, el acelerador no jala como su Honda CR-V actual, se siente pesada y suena mucho; la MHEV queda marcada en baja prioridad en hero, plan, tarjeta, ficha, comparativa, calculadora y resumen. Pendiente probar la CX-90 2027 PHEV enchufable para sentir si la respuesta eléctrica cambia esa sensación. v1.9 (20 dic 2026): BYD identificada como Atto 8 DM-p con ficha recibida (PHEV enchufable AWD, 7 pasajeros 2+3+2; autonomía eléctrica 152 km NEDC y combinada 1,030 km NEDC, con aclaración de que NEDC es un ciclo optimista y la cifra real será menor; 0–100 km/h en 4.9 s; batería 35.6 kWh, carga DC 30–80% en 20 min, cargador de pared 7 kW, V2L; motores eléctricos delantero 200 kW/315 Nm y trasero 200 kW/360 Nm, motor de gasolina 110 kW; suspensión DiSus-C; 5,040 × 1,996 × 1,760 mm, entre ejes 2,950 mm, peso en vacío 2,650 kg, tanque 60 l, cajuela 270/960/1,960 l; pantalla 15.6", DiSound 21 bocinas, masaje/ventilación/calefacción, HUD 26"). Precio conocido $1,199,800 por confirmar en agencia y números de leasing pendientes. Tarjeta, comparativa, plan, consumo, cotizaciones, fiscal (PHEV: tope $285/día, inversión $250,000), preguntas para Jazmín, calculadora y resumen actualizados; sección nueva «Ficha: BYD Atto 8 DM-p» con comparativa de enchufables contra la CX-90 Signature PHEV (152 km NEDC vs. 42 km eléctricos, con la advertencia de ciclos distintos). v1.8 (20 dic 2026): Mazda CX-90 2027 Signature PHEV vista en Mazda Santa Fe, con ficha oficial completa (desde $1,119,900 con IVA e ISAN; 2.5L e-SKYACTIV PHEV enchufable, 323 hp @ 6,000 rpm, torque 369 lb-ft @ 4,000 rpm, i-ACTIV AWD, automática de 8 velocidades, modo EV hasta 42 km, carga al 70% en 1.5 h, cargador dual 120/240V; rendimiento de laboratorio 24.9 ciudad / 37.2 carretera / 30.5 combinado km/l y CO₂ 77.1 g/km, con aclaración de que en un PHEV depende de cargar diario y no se compara directo contra EPA; capitán en 2ª fila, 3ª abatible 60/40, piel nappa, techo panorámico, Bose 12 bocinas, pantalla 12.3", cámara 360°, i-Activsense; 5,100 × 2,157 × 1,750 mm, 2,373 kg en vacío, tanque 70 l, cajuela 423/1,133/2,101 l, piernas 3ª fila 773 mm). Tarjeta y comparativa actualizadas (incluye torque y autonomía eléctrica), sección nueva «Ficha oficial CX-90», clave fiscal PHEV (tope de renta $285/día vs. $200 de las HEV; inversión deducible $250,000 vs. $175,000) en hero, fiscal y preguntas para Jazmín, y números de leasing de la CX-90 pendientes para mañana. En la misma v1.8 se agrega la CX-90 2026 Signature MHEV (3.3L Turbo e-SKYACTIV-G MHEV 48V, 340 hp, 369 lb-ft, AWD, 8 velocidades; laboratorio 11.1 ciudad / 16.7 carretera / 13.1 combinado km/l, CO₂ 179.5 g/km; banca 60/40 de 7 plazas o capitán de 6, $1,011,900 de ficha en ambas, precio variable y bono de cierre de año 2026 por confirmar; 2,239 kg en vacío, tanque 74 l) con comparativa directa PHEV 2027 $1,119,900 enchufable 323 hp tope $285/día vs. MHEV 2026 $1,011,900 340 hp tope $200/día, diferencia de $108,000 antes del bono. v1.7 (20 dic 2026): enfoque principal solo en renting a 48 meses (B, C, D y E); la cotización A de 36 meses queda archivada como referencia secundaria y sale de tablas, veredictos, calculadora (precargada con la D a 48 meses) y resumen. Lenguaje fiscal suavizado en todo el tablero y en las preguntas para Jazmín: «¿cuánto podemos deducir del carro y si las rentas administrativas se pueden deducir, y cómo lo ves?», con lo que Jazmín contó de su Toyota buscando una deducción más cercana al 100% de esos gastos y la comparación Toyota Financial Services vs. CA Soluciones en ese terreno. Plan actualizado: Jaime en camino a Mazda Santa Fe (Mario Pani 400) a ver la CX-90. v1.6 (20 dic 2026): cotización E real de CA Soluciones Financieras, arrendamiento puro a 48 meses para la 4Runner Limited 2026 HEV de 5 ocupantes ($1,181,700 con IVA / $1,018,706.90 sin IVA, CF-7913-201226, $37,588.77/mes = renta $25,923.29 + rentas administrativas $6,480.82 + IVA $5,184.66, 80,000 km, gran total inicial $96,285.90, residual $254,676.72 sin IVA) con totales (devolución neta $1,862,958; compra $2,158,383), nota de precio $85,300 menor que la 4Runner 2027 de la C por confirmar (posible bono/modelo 2026), comparativa C vs. E al mismo plazo (devolviendo gana C; comprando gana E en bruto y más en neto solo si los rentas administrativas deducen), tablas fiscales actualizadas con la E y sección «Preguntas para Jazmín mañana» solo de temas fiscales con tres escenarios (Looplife, Jaime persona física con actividad empresarial 612 con salario o factura desde Looplife, y título personal) y cierre con ranking neto a 36/48 meses. v1.5 (20 dic 2026): cotización D real de Toyota Financial Services a 48 meses para la Grand Highlander 2027 Limited AWD ($1,132,000, $31,159.89/mes, desembolso $93,479.15, depósito $62,319.78, EVM $520,720/46%, CAT 15.1%, seguro HDI $2,382.80/mes) con totales (devolución neta $1,526,834; compra $2,047,554) y comparativa a mismo plazo contra la B de CA Soluciones ($4,575.23/mes menos; devolución $245,079 más barata aun con beneficio fiscal; compra empatada en bruto y B ~$128,681 más barata en neto solo si los rentas administrativas deducen, por confirmar con Jazmín); tablas fiscales actualizadas con la D y veredicto final por escenario (A cambiar a 3 años, D devolver a 4, B quedársela con deducibilidad confirmada). v1.4 (20 dic 2026): sección «Consumo real: Grand Highlander vs. 4Runner» con cifras EPA, CONUEE y pruebas independientes enlazadas (AutoIQ, Hispanic Motor Press, El Informador; GreenCars), costo anual de gasolina a 20,000 km y $23.70/l (~$31,000 GH vs. ~$48,000–$53,000 4Runner) y veredicto; potencia y consumo actualizados en tarjetas y comparativa (GH 245 hp/15.3 km/l ciudad, 4Runner 326 hp/9.4–9.8 km/l combinado). v1.3 (20 dic 2026): sección fiscal Looplife vs. título personal (tope $200/día LISR 28-XIII, $285 solo eléctrico/PHEV/hidrógeno, inversión máx. $175,000 al 25% anual, IVA proporcional, rentas administrativas fuera del tope por confirmar con Jazmín/contador, deducible e ISR 30% estimados A vs. B vs. C; no es asesoría fiscal cerrada) y cotización C real de Toyota Financial Services a 48 meses para la 4Runner HEV 2027 Limited ($1,267,000, $33,523.24/mes, EVM $582,820, CAT 15.1%), marcada como 4Runner y no Grand Highlander; pendientes la Toyota 48 meses de Grand Highlander y la cotización personal. v1.2 (20 dic 2026): cotización B real de CA Soluciones Financieras (arrendamiento puro a 48 meses, CF-29124-201226) con totales, comparativa A vs. B y veredicto; nota de deducibilidad de rentas administrativas por confirmar con Jazmín. v1.1 (20 dic 2026): cotización real de Toyota Financial Services (Arrendamiento Puro, Grand Highlander 2027 Limited AWD, folio T3236621 B) con totales a 36 meses, espacio comparativo para la segunda cotización de leasing de otra empresa del grupo y calculadora precargada con esos valores. v1.0 (20 dic 2026): tablero inicial con las 5 favoritas, plan de acción, comparativa y calculadora cash vs. leasing. Precios de lista en MXN por confirmar en cotización; PDFs de Toyota, precio/leasing de la BYD y visita a la Palisade pendientes.</p>
 </footer>
 
 </div>
+
+<nav class="bottomnav" aria-label="Menú principal"><div class="inner">
+  <button type="button" data-panel="resumen" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Resumen</button>
+  <button type="button" data-panel="camionetas"><svg viewBox="0 0 24 24"><path d="M4 16l1.6-5.2A2 2 0 0 1 7.5 9.4h9a2 2 0 0 1 1.9 1.4L20 16"/><path d="M3.5 16h17v3.5h-2.2M3.5 19.5h2.2M8.5 19.5h7"/><circle cx="7.2" cy="19.5" r="1.7"/><circle cx="16.8" cy="19.5" r="1.7"/></svg>Camionetas</button>
+  <button type="button" data-panel="comparar"><svg viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/><path d="M4.5 8h7M12.5 16h7"/></svg>Comparar</button>
+  <button type="button" data-panel="numeros"><svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M9 7.5h6M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"/></svg>Números</button>
+  <button type="button" data-panel="fiscal"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12.5h5M10 16h5"/></svg>Fiscal</button>
+</div></nav>
 
 <script>
 var CARS=[
@@ -1185,7 +1326,13 @@ var CARS=[
   specs:["7 plazas 2+3+2","152 km eléctricos NEDC","0–100 en 4.9 s","Batería 35.6 kWh"],
   desc:"<b>La enchufable de autonomía larga:</b> PHEV AWD con motores eléctricos de 200 kW adelante y 200 kW atrás, motor de gasolina de 110 kW, 152 km eléctricos NEDC (ciclo optimista) y 1,030 km combinados NEDC. Carga DC 30–80% en 20 min, V2L, pantalla de 15.6\", DiSound de 21 bocinas, masaje/ventilación/calefacción y HUD de 26\".",
   pending:"<b>Manejada: increíble, 5 de 5.</b> <b>Pendiente:</b> confirmar precio en agencia, números de leasing a 48 meses, anclajes de silla de bebé en 3ª fila, cajuela de 270 l con 7 plazas y dónde se cargaría. Ficha completa en la sección «Ficha: BYD Atto 8 DM-p».",
-  table:{precio:"$1,199,800 (por confirmar)",plazas:"7 (2+3+2)",tercera:"Sí",motor:"PHEV enchufable AWD",potencia:"Eléctricos 200+200 kW · gasolina 110 kW",torque:"315 Nm del. / 360 Nm tras. (eléctrico)",consumo:"1,030 km combinados NEDC",ev:"152 km NEDC",caracter:"Premium tecnológico, DiSus-C",estado:"Manejada 5/5 · leasing pendiente",manejo:"5/5 · increíble",tamano:"5,040×1,996×1,760 mm · huella 10.06 m²",cajuela:"270 l tras 3ª fila",sillas:"2ª sí ISOFIX · 3ª por confirmar"}}
+  table:{precio:"$1,199,800 (por confirmar)",plazas:"7 (2+3+2)",tercera:"Sí",motor:"PHEV enchufable AWD",potencia:"Eléctricos 200+200 kW · gasolina 110 kW",torque:"315 Nm del. / 360 Nm tras. (eléctrico)",consumo:"1,030 km combinados NEDC",ev:"152 km NEDC",caracter:"Premium tecnológico, DiSus-C",estado:"Manejada 5/5 · leasing pendiente",manejo:"5/5 · increíble",tamano:"5,040×1,996×1,760 mm · huella 10.06 m²",cajuela:"270 l tras 3ª fila",sillas:"2ª sí ISOFIX · 3ª por confirmar"}},
+ {id:"ti7",name:"BYD Ti7 · 7 plazas (llega 2027)",img:"",alt:"",
+  badge:["porver","Llega a México a mediados de 2027"],price:1180000,priceLabel:"$1,180,000 la de 2 filas",priceSub:"MXN · precio de la 7 plazas por anunciar",
+  specs:["7 plazas (3 filas)","349 hp · 465 lb-ft","115 km eléctricos NEDC","0–100 en 5.3 s"],
+  desc:"<b>La que todavía no llega:</b> la Ti7 de 2 filas ya se vende en México, pero la de 3 filas / 7 plazas llega a <b>mediados de 2027</b>, confirmado por BYD. PHEV enchufable con 1,015 km combinados NEDC y batería de 26.6 kWh. Tamaño tipo Atto 8 pero 10.5 cm más alta: 5,016 × 1,995 × 1,865 mm.",
+  pending:"<b>Por confirmar:</b> precio de la 7 plazas, cajuela con 3ª fila arriba (los 890 l son de la 2 filas), piernas/cabeza atrás e ISOFIX de 3ª fila. Ficha completa en esta misma pestaña, abajo.",
+  table:{precio:"2 filas $1,180,000 · 7 plazas por anunciar",plazas:"7 (3 filas)",tercera:"Sí, llega mediados 2027",motor:"PHEV enchufable",potencia:"349 hp",torque:"465 lb-ft",consumo:"1,015 km combinados NEDC",ev:"115 km NEDC",caracter:"Premium cuadrado, más alto",estado:"Llega mediados 2027",manejo:"Sin probar · no ha llegado",tamano:"5,016×1,995×1,865 mm · huella 10.01 m²",cajuela:"890 l (2 filas) · 3ª fila por confirmar",sillas:"Por confirmar"}}
 ];
 var ATTRS=[["precio","Precio (MXN)"],["plazas","Plazas"],["tercera","Tercera fila"],["motor","Motorización"],
  ["potencia","Potencia"],["torque","Torque"],["consumo","Consumo"],["ev","Autonomía eléctrica"],["manejo","Prueba de manejo (Jaime y Jennifer)"],["tamano","Tamaño largo×ancho×alto"],["cajuela","Cajuela con filas arriba"],["sillas","Sillas de bebé 2ª / 3ª fila"],["caracter","Carácter"],["estado","Estado"]];
@@ -1200,9 +1347,13 @@ var cardsHtml=CARS.map(function(c){
     var b="";for(var i=1;i<=5;i++){b+='<button type="button" data-car="'+c.id+'" data-who="'+who+'" data-v="'+i+'" aria-label="'+i+' estrellas">'+(i<=ratings[c.id][who]?"★":"☆")+"</button>";}
     return '<div><div class="who">'+who+'</div><div class="stars">'+b+'</div></div>';
   }
-  return '<article class="card'+(c.cls?" "+c.cls:"")+'"><img src="'+c.img+'" alt="'+c.alt+'" loading="lazy"><div class="body">'
+  var photo=c.img?'<img src="'+c.img+'" alt="'+c.alt+'" loading="lazy">'
+    :'<div class="nophoto"><b>BYD Ti7</b><span>La de 7 plazas llega a México<br>a mediados de 2027</span></div>';
+  var driveStars=c.id==="byd"?"★★★★★":(c.id==="cx90-2026"?"★★★☆☆":"☆☆☆☆☆");
+  return '<article class="card'+(c.cls?" "+c.cls:"")+'">'+photo+'<div class="body">'
    +'<span class="badge '+c.badge[0]+'">'+c.badge[1]+'</span><h3>'+c.name+'</h3>'
    +'<div class="price">'+c.priceLabel+'<small>'+c.priceSub+'</small></div>'
+   +'<div class="drive"><span class="stars-static">'+driveStars+'</span><span>Manejo: '+c.table.manejo+'</span></div>'
    +'<div class="specs">'+c.specs.map(function(s){return "<span>"+s+"</span>";}).join("")+"</div>"
    +"<p>"+c.desc+"</p><div class='pending'>"+c.pending+"</div>"
    +'<div class="rate">'+stars("jaime")+stars("jennifer")+'</div>'
@@ -1248,7 +1399,8 @@ var CALC_MODELS=[
  {name:"Mazda CX-90 2027 Signature PHEV (pendiente prueba de manejo, sin nota)",price:1119900},
  {name:"Mazda CX-90 2026 Signature MHEV 340 hp (semi descalificada 3/5, antes de bono)",price:1011900},
  {name:"Hyundai Palisade Híbrida",price:1288300},
- {name:"BYD Atto 8 DM-p PHEV (precio por confirmar)",price:1199800}
+ {name:"BYD Atto 8 DM-p PHEV (precio por confirmar)",price:1199800},
+ {name:"BYD Ti7 7 plazas (llega mediados 2027 · precio de referencia 2 filas)",price:1180000}
 ];
 el("model").innerHTML=CALC_MODELS.map(function(m,i){return '<option value="'+i+'">'+m.name+" — "+money(m.price)+"</option>";}).join("");
 el("price").value=CALC_MODELS[0].price;
@@ -1319,6 +1471,7 @@ el("copyBtn").addEventListener("click",function(){
   lines.push("Mazda separadas: la 2026 MHEV y la 2027 PHEV son modelos distintos en tarjetas, comparativa, calculadora y rankings; seis candidatas en total.");
   lines.push("Tamaño real: huella = largo x ancho (m2), volumen caja = largo x ancho x alto (m3, solo bulto exterior); espacio útil en litros de cajuela/pasajeros (1,000 l = 1 m3). GH 5,116x1,989x1,781 mm, huella 10.18 m2, caja 18.12 m3, pasajeros 4,341 l, cajuela tras 3a ~583 l, piernas 2a/3a 1,003/851 mm. CX-90 5,100x2,157 con espejos x1,750 mm, huella 11.00 m2 inflada por espejos, cajuela 423 l tras 3a, piernas 1,000/773 mm. Atto 8 5,040x1,996x1,760 mm, huella 10.06 m2, cajuela 270 l tras 3a. 4Runner aprox. 4,950x1,980x1,925 mm, la mas alta y corta, 5 plazas Mexico. Palisade aprox. 5,060x1,980x1,750 mm por confirmar Mexico. Ranking util: GH la mas grande.");
   lines.push("Sillas de bebe: 2a fila si en todas (GH LATCH exteriores, CX-90/Atto 8/4Runner ISOFIX). 3a fila: solo GH confirmada con correas de sujecion; CX-90 y Atto 8 por confirmar en agencia/manual (ficha no detalla fila); 4Runner sin 3a fila en Mexico; Palisade por confirmar. Acceso atras con silla instalada: capitan con pasillo (CX-90 PHEV) vs banca (Atto 8).");
+  lines.push("BYD Ti7: la de 2 filas ya esta en Mexico en $1,180,000; la de 3 filas / 7 plazas llega a mediados de 2027, confirmado por BYD. PHEV enchufable 349 hp, 465 lb-ft, 0-100 en 5.3 s, 115 km electricos NEDC y 1,015 km combinados NEDC (ciclo optimista), bateria 26.6 kWh. Tamano 5,016 x 1,995 x 1,865 mm, ejes 2,920 mm, huella 10.01 m2: como la Atto 8 de largo/ancho pero 105 mm mas alta. Cajuela 890 l en la 2 filas; cajuela con 3a fila, piernas/cabeza atras e ISOFIX 3a fila por confirmar. Precio 7 plazas por anunciar. Tope fiscal de enchufable $285/dia cuando llegue.");
   lines.push("Pendiente: llevar el Kia mañana lun 21 dic a Toyota Santa Fe (Juan Salvador Agraz 20) para recompra; probar la CX-90 2027 PHEV enchufable, que no hereda nota (la CX-90 2026 MHEV ya se probo, 3/5, y quedo semi descalificada); mañana llegan los números de leasing de la CX-90 PHEV y MHEV, con el bono de cierre de año de la MHEV; confirmar precio, leasing y anclajes 3a fila de la BYD Atto 8 DM-p (ya manejada, 5/5); ver la Palisade.");
   var text=lines.join("\n");
   function done(){el("copyMsg").textContent="Resumen copiado ✓";}
@@ -1330,6 +1483,105 @@ el("copyBtn").addEventListener("click",function(){
     document.body.removeChild(ta);
   }
 });
+
+/* ===== v3.0 · Menús, acordeones, slider y comparador ===== */
+(function(){
+  /* Resumen completo colapsado en el hero */
+  var hero=document.querySelector(".hero");
+  var longP=hero.querySelectorAll("p")[1], chips=hero.querySelector(".chips");
+  if(longP&&chips){
+    var det=document.createElement("details");det.className="more";
+    det.innerHTML="<summary>El resumen completo y los datos clave</summary>";
+    chips.parentNode.insertBefore(det,chips);
+    det.appendChild(longP);det.appendChild(chips);
+  }
+  /* Acordeones: cada sección se colapsa desde su título */
+  var OPEN={plan:1,favoritas:1,comparativa:1,cotizaciones:1,fiscal:1};
+  document.querySelectorAll("section[id]").forEach(function(sec){
+    var h=sec.querySelector(":scope > h2");if(!h)return;
+    sec.classList.add("acc");
+    var body=document.createElement("div");body.className="acc-body";
+    while(h.nextSibling){body.appendChild(h.nextSibling);}
+    sec.appendChild(body);
+    var chev=document.createElement("span");chev.className="chev";chev.textContent="▾";chev.setAttribute("aria-hidden","true");
+    h.appendChild(chev);
+    h.setAttribute("role","button");h.setAttribute("tabindex","0");
+    if(!OPEN[sec.id])sec.classList.add("closed");
+    function toggle(){sec.classList.toggle("closed");}
+    h.addEventListener("click",toggle);
+    h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+  });
+  /* Paneles por menú inferior */
+  var MAP={resumen:["plan"],camionetas:["favoritas","cx90","byd","ti7"],
+           comparar:["comparativa","tamano","pique","consumo"],
+           numeros:["cotizaciones","calculadora"],fiscal:["fiscal","jazmin"]};
+  var wrap=document.querySelector(".wrap"),footer=document.querySelector("footer");
+  var panels={};
+  Object.keys(MAP).forEach(function(name){
+    var p=document.createElement("div");p.className="panel";p.id="panel-"+name;
+    if(name!=="resumen")p.hidden=true;
+    wrap.insertBefore(p,footer);panels[name]=p;
+    MAP[name].forEach(function(id){var s=el(id);if(s)p.appendChild(s);});
+  });
+  panels.resumen.insertBefore(hero,panels.resumen.firstChild);
+  function panelOf(id){for(var k in MAP){if(MAP[k].indexOf(id)>-1)return k;}return "resumen";}
+  function show(name,targetId){
+    Object.keys(panels).forEach(function(k){panels[k].hidden=(k!==name);});
+    document.querySelectorAll(".bottomnav button").forEach(function(b){
+      b.classList.toggle("on",b.dataset.panel===name);});
+    if(targetId&&el(targetId)){
+      el(targetId).classList.remove("closed");
+      setTimeout(function(){el(targetId).scrollIntoView({behavior:"smooth",block:"start"});},30);
+    }else{window.scrollTo({top:0,behavior:"smooth"});}
+  }
+  document.querySelectorAll(".bottomnav button").forEach(function(b){
+    b.addEventListener("click",function(){show(b.dataset.panel);});
+  });
+  document.addEventListener("click",function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var id=a.getAttribute("href").slice(1);
+    if(el(id)){e.preventDefault();show(panelOf(id),id);}
+  });
+  /* Slider de camionetas: puntos, flechas y nombre actual */
+  var track=el("cards"),dotsBox=el("carDots"),slideName=el("slideName");
+  var dots=CARS.map(function(c,i){
+    var d=document.createElement("button");d.type="button";
+    d.setAttribute("aria-label","Ver "+c.name);
+    d.addEventListener("click",function(){go(i);});
+    dotsBox.appendChild(d);return d;
+  });
+  function cardW(){var card=track.querySelector(".card");return card?card.offsetWidth+16:track.clientWidth;}
+  function go(i){track.scrollTo({left:i*cardW(),behavior:"smooth"});}
+  function current(){return Math.max(0,Math.min(CARS.length-1,Math.round(track.scrollLeft/cardW())));}
+  function paint(){
+    var i=current();
+    dots.forEach(function(d,j){d.classList.toggle("on",j===i);});
+    slideName.textContent=(i+1)+" de "+CARS.length+" · "+CARS[i].name+" · desliza para ver la siguiente";
+  }
+  var ticking=false;
+  track.addEventListener("scroll",function(){
+    if(!ticking){ticking=true;requestAnimationFrame(function(){paint();ticking=false;});}
+  },{passive:true});
+  el("prevCar").addEventListener("click",function(){go(Math.max(0,current()-1));});
+  el("nextCar").addEventListener("click",function(){go(Math.min(CARS.length-1,current()+1));});
+  paint();
+  /* Comparador de 2 modelos lado a lado */
+  var vsA=el("vsA"),vsB=el("vsB");
+  var opts=CARS.map(function(c){return '<option value="'+c.id+'">'+c.name+"</option>";}).join("");
+  vsA.innerHTML=opts;vsB.innerHTML=opts;vsA.value="byd";vsB.value="gh";
+  function shortName(c){return c.name.replace("Toyota ","").replace("Hyundai ","").replace("Mazda ","")
+    .replace(" Signature PHEV"," PHEV").replace(" Signature MHEV"," MHEV");}
+  function renderVs(){
+    var a=CARS.filter(function(c){return c.id===vsA.value;})[0];
+    var b=CARS.filter(function(c){return c.id===vsB.value;})[0];
+    el("vsOut").innerHTML='<div class="vs-head"><div>Compara</div><div>'+shortName(a)+"</div><div>"+shortName(b)+"</div></div>"
+      +ATTRS.map(function(at){
+        return '<div class="vs-row"><div>'+at[1]+"</div><div>"+a.table[at[0]]+"</div><div>"+b.table[at[0]]+"</div></div>";
+      }).join("");
+  }
+  vsA.addEventListener("change",renderVs);vsB.addEventListener("change",renderVs);
+  renderVs();
+})();
 </script>
 </body>
 </html>
