@@ -59,10 +59,13 @@ p{margin:.4em 0}
 .price small{font-size:.8rem;color:var(--muted)}
 .type{font-weight:800;margin:.35em 0}
 .type .plug{color:var(--accent)} .type .hev{color:var(--amber)}
-.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.specs div{background:var(--panel2);border-radius:10px;padding:8px 10px}
-.specs b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.02rem}
-.specs span{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.specs div{background:var(--panel2);border-radius:10px;padding:9px 11px;min-width:0}
+.specs .lab{display:block;font-size:.72rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.specs b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.18rem;line-height:1.25;margin:1px 0}
+.specs small{display:block;font-size:.8rem;color:var(--muted);line-height:1.35}
+.method{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0 4px;font-size:.93rem}
+.method b{color:var(--accent)}
 .note{color:var(--muted);font-size:.95rem}
 section{margin-top:38px}
 .types{display:grid;grid-template-columns:1fr;gap:12px}
@@ -101,7 +104,9 @@ ul.tight li{margin:.3em 0}
 <body>
 <main class="wrap">
   <h1>Dos finalistas, dos pendientes</h1>
-  <p class="lede">Solo estas cuatro, todas 2027, tres filas e híbridas en México. Precios de lista consultados el 22 de diciembre de 2026. Cada tarjeta trae 3 fotos oficiales de la marca en México — toca las miniaturas para cambiar de ángulo.</p>
+  <p class="lede">Solo estas cuatro, todas 2027, tres filas e híbridas en México. Precios de lista consultados el 22 de diciembre de 2026. Cada tarjeta trae 3 fotos oficiales de la marca en México — toca las miniaturas para cambiar de ángulo — y los mismos seis highlights, en el mismo orden y medidos igual.</p>
+
+  <div class="method"><b>Los 6 highlights, comparables:</b> 1) potencia híbrida combinada, con el desglose gasolina + eléctrica, 2) asientos, 3) rendimiento en km/l, 4) autonomía eléctrica, 5) autonomía total con tanque lleno y 6) cajuela con las 3 filas arriba. El km/l y la autonomía total usan el ciclo EPA combinado de EE. UU. en versión AWD para las cuatro (en la Mazda, el km/l es ya sin carga eléctrica; cargándola, los trayectos cortos van sin gasolina). Nada de comparar el laboratorio mexicano de una contra el EPA de otra.</div>
 
   <div class="verdict">
     <strong>La respuesta corta sobre el tipo de híbrido: ninguna de las cuatro es <em>mild hybrid</em>.</strong>
@@ -139,9 +144,12 @@ ul.tight li{margin:.3em 0}
         <div class="price">$1,119,900 <small>MXN lista</small></div>
         <p class="type"><span class="plug">Híbrida enchufable (PHEV)</span> — no es mild hybrid</p>
         <div class="specs">
-          <div><b>323 hp</b><span>369 lb-pie</span></div>
-          <div><b>42 km</b><span>eléctricos EPA</span></div>
-          <div><b>7 plazas</b><span>capitán 2ª fila</span></div>
+          <div><span class="lab">1 · Potencia híbrida</span><b>323 hp</b><small>Gasolina 189 hp + eléctrica 173 hp</small></div>
+          <div><span class="lab">2 · Asientos</span><b>7</b><small>Capitán en 2ª fila</small></div>
+          <div><span class="lab">3 · Rendimiento</span><b>11.1 km/l</b><small>EPA combinado, ya sin carga eléctrica</small></div>
+          <div><span class="lab">4 · Autonomía eléctrica</span><b>42 km</b><small>Solo batería, EPA; se enchufa</small></div>
+          <div><span class="lab">5 · Autonomía total</span><b>≈805 km</b><small>Tanque lleno (70 L) + carga completa, EPA</small></div>
+          <div><span class="lab">6 · Cajuela, 3 filas arriba</span><b>423 L</b><small>La más chica del grupo</small></div>
         </div>
         <p class="note">La única que puede hacer el día a día en ciudad sin gasolina, si se carga en casa: batería de 17.8 kWh, conector J1772 de corriente alterna, carga completa en 2 h 20 min a 240 V (toda la noche a 120 V). No acepta carga rápida DC ni Supercharger de Tesla; en cargador Tesla de pared/destino sí, con adaptador NACS→J1772. Sin carga frecuente, su ventaja se cae: pesa 2,373 kg.</p>
       </div>
@@ -166,11 +174,14 @@ ul.tight li{margin:.3em 0}
         <div class="price">$1,132,000 <small>MXN lista</small></div>
         <p class="type"><span class="hev">Híbrida completa (HEV)</span> — no enchufable, no mild hybrid</p>
         <div class="specs">
-          <div><b>245 hp</b><span>la menos potente</span></div>
-          <div><b>15.3 km/l</b><span>ciudad EPA, Limited</span></div>
-          <div><b>586 L</b><span>cajuela, 3 filas arriba</span></div>
+          <div><span class="lab">1 · Potencia híbrida</span><b>245 hp</b><small>Gasolina 186 hp + eléctrica 180 hp adelante y 54 hp atrás</small></div>
+          <div><span class="lab">2 · Asientos</span><b>7</b><small>Capitán en 2ª fila, con calefacción</small></div>
+          <div><span class="lab">3 · Rendimiento</span><b>14.5 km/l</b><small>EPA combinado, Limited AWD; el mejor del grupo</small></div>
+          <div><span class="lab">4 · Autonomía eléctrica</span><b>0 km</b><small>No se enchufa; eléctrico solo a baja velocidad, trayectos cortos</small></div>
+          <div><span class="lab">5 · Autonomía total</span><b>≈940 km</b><small>Tanque lleno (65 L) × rendimiento EPA</small></div>
+          <div><span class="lab">6 · Cajuela, 3 filas arriba</span><b>586 L</b><small>Segunda más grande</small></div>
         </div>
-        <p class="note">La racional del grupo: casi el mismo precio que la Mazda (+$12,100), la cajuela más grande con las tres filas en uso y audio JBL de 11 bocinas. A cambio es la de menos potencia con diferencia — 78 hp menos que la Mazda y 84 menos que las coreanas — y su batería NiMH de 1.4 kWh no se enchufa nunca.</p>
+        <p class="note">La racional del grupo: casi el mismo precio que la Mazda (+$12,100), la segunda cajuela más grande con las tres filas en uso, el mejor rendimiento y audio JBL de 11 bocinas. A cambio es la de menos potencia con diferencia — 78 hp menos que la Mazda y 84 menos que las coreanas — y su batería NiMH de 1.4 kWh no se enchufa nunca.</p>
       </div>
     </article>
 
@@ -193,9 +204,12 @@ ul.tight li{margin:.3em 0}
         <div class="price">Precio por anunciar</div>
         <p class="type"><span class="hev">Híbrida completa turbo (HEV)</span> — no enchufable, no mild hybrid</p>
         <div class="specs">
-          <div><b>329 hp</b><span>339 lb-pie</span></div>
-          <div><b>1.65 kWh</b><span>batería, autocargable</span></div>
-          <div><b>7 plazas</b><span>capitán 2ª fila</span></div>
+          <div><span class="lab">1 · Potencia híbrida</span><b>329 hp</b><small>Gasolina 258 hp (2.5 turbo) + eléctrica 72 hp</small></div>
+          <div><span class="lab">2 · Asientos</span><b>7</b><small>Capitán en 2ª fila (versiones EE. UU.; México por anunciar)</small></div>
+          <div><span class="lab">3 · Rendimiento</span><b>13.2 km/l</b><small>EPA combinado AWD (FWD: 14.9 km/l)</small></div>
+          <div><span class="lab">4 · Autonomía eléctrica</span><b>0 km</b><small>No se enchufa; eléctrico solo a baja velocidad, trayectos cortos</small></div>
+          <div><span class="lab">5 · Autonomía total</span><b>≈910 km</b><small>Tanque lleno (69 L) × rendimiento EPA AWD</small></div>
+          <div><span class="lab">6 · Cajuela, 3 filas arriba</span><b>603 L</b><small>La más grande del grupo (dato EE. UU.)</small></div>
         </div>
         <p class="note">Hermana mecánica de la Palisade: mismo 2.5 turbo híbrido de 329 hp. Kia México aún no anuncia precio, versiones ni tracción para México (en EE. UU. hay FWD y AWD; la AWD rinde 31 mpg EPA ≈ 13.2 km/l combinado). Es el pendiente real: hasta que salga el precio no se puede cerrar la decisión.</p>
       </div>
@@ -220,14 +234,19 @@ ul.tight li{margin:.3em 0}
         <div class="price">$1,298,100 <small>MXN lista</small></div>
         <p class="type"><span class="hev">Híbrida completa turbo (HEV)</span> — no enchufable, no mild hybrid</p>
         <div class="specs">
-          <div><b>329 hp</b><span>353 lb-pie</span></div>
-          <div><b>17.7 km/l</b><span>combinado oficial MX*</span></div>
-          <div><b>Bose 14</b><span>bocinas</span></div>
+          <div><span class="lab">1 · Potencia híbrida</span><b>329 hp</b><small>Gasolina 258 hp (2.5 turbo) + eléctrica 72 hp</small></div>
+          <div><span class="lab">2 · Asientos</span><b>7</b><small>Capitán en 2ª fila, calefacción y ventilación</small></div>
+          <div><span class="lab">3 · Rendimiento</span><b>12.8 km/l</b><small>EPA combinado AWD (laboratorio MX declara 17.7)</small></div>
+          <div><span class="lab">4 · Autonomía eléctrica</span><b>0 km</b><small>No se enchufa; eléctrico solo a baja velocidad, trayectos cortos</small></div>
+          <div><span class="lab">5 · Autonomía total</span><b>≈880 km</b><small>Tanque lleno (72 L) × rendimiento EPA AWD</small></div>
+          <div><span class="lab">6 · Cajuela, 3 filas arriba</span><b>541 L</b><small>Dato EE. UU.; Hyundai MX solo publica 729 L con 3ª abatida</small></div>
         </div>
         <p class="note">La más equipada y la más cara: $166,100 arriba de la Toyota y $178,200 arriba de la Mazda. A favor: 2ª fila capitán con calefacción y ventilación, ISOFIX en 2ª y 3ª fila, cámara 360° y HUD. Está como pendiente solo porque falta probarla y porque su hermana Telluride puede llegar más barata con la misma mecánica.</p>
       </div>
     </article>
   </div>
+
+  <p class="note" style="margin-top:14px">Ojo con la potencia: gasolina + eléctrica no suma el combinado, porque ambos motores no entregan su máximo al mismo tiempo y la batería limita lo que el eléctrico puede dar de forma sostenida. Por eso la Toyota, con motores eléctricos grandes en papel, combina 245 hp, y las coreanas combinan 329 hp con un eléctrico de 72 hp apoyando un turbo fuerte. El número que se siente manejando es el combinado; el desglose dice de dónde viene.</p>
 
   <section>
     <h2>Enchufable, híbrida completa o mild hybrid</h2>
@@ -257,7 +276,7 @@ ul.tight li{margin:.3em 0}
     <h2>Tabla comparativa</h2>
     <div id="tableWrap"></div>
     <div class="mobile-specs" id="mobileSpecs"></div>
-    <p class="note" style="margin-top:12px">* Los rendimientos no son directamente comparables: Mazda y Hyundai publican cifras de laboratorio mexicanas; Toyota y Kia, cifras EPA de EE. UU., más cercanas al manejo real. La cajuela de la Palisade es el dato oficial mexicano con la 3ª fila abatida; las demás son con las tres filas en uso.</p>
+    <p class="note" style="margin-top:12px">Método para que sea peras con peras: rendimiento y autonomía total salen del ciclo EPA combinado de EE. UU. en versión AWD para las cuatro (Mazda: ya sin carga eléctrica). Las cifras de laboratorio mexicano de Mazda (30.5 km/l con carga) e Hyundai (17.71 km/l) quedan anotadas en la tabla, pero no se usan en los highlights porque inflan contra el EPA. La cajuela es con las tres filas en uso en las cuatro; en las coreanas es el dato de EE. UU. convertido a litros.</p>
   </section>
 
   <section>
@@ -277,9 +296,11 @@ ul.tight li{margin:.3em 0}
       <li>Toyota México, Grand Highlander HEV: <a href="https://www.toyota.mx/modelos/hibridos/grand-highlander-hev/">toyota.mx</a>.</li>
       <li>Hyundai México, Palisade Híbrida 2027 especificaciones: <a href="https://www.hyundai.com.mx/modelos/palisade-hibrida-2027/especificaciones">hyundai.com.mx</a>.</li>
       <li>Kia Telluride en México, llegada y mecánica 100% híbrida: <a href="https://www.radioformula.com.mx/autos/el-millon-de-ventas-y-el-ev3-marcan-el-momento-de-kia-en-mexico-20261213-0051.html">Radio Fórmula</a> y <a href="https://enruta.life/kia-telluride-2027-hibrida-mexico/">En Ruta</a>; especificaciones híbridas de la versión de EE. UU.: <a href="https://www.kia.com/us/en/compare?model=Telluride%20Hybrid&year=2027">kia.com</a>.</li>
+      <li>Highlights comparables (v1.2): desglose de potencia, rendimiento EPA, autonomía y cajuela de las especificaciones de EE. UU. de cada marca y de <a href="https://www.fueleconomy.gov/feg/PowerSearch.do?action=noform&baseModel=CX-90&make=Mazda&pageno=1&path=1&rowLimit=50&srchtyp=ymm&year1=2024&year2=2026">fueleconomy.gov</a> para la CX-90 PHEV; tanque y laboratorio MX de las fichas de Mazda México e Hyundai México.</li>
     </ul>
     <p>* Fotos: Mazda, Toyota e Hyundai salieron de los sitios y la sala de prensa oficiales de cada marca en México (mazda.mx, pressroom.toyota.mx y hyundai.com.mx). La Telluride todavía no tiene galería en Kia México porque llega en enero de 2027, así que sus fotos son material oficial de prensa de Kia; se cambian por las de Kia México cuando las publique.</p>
-    <p class="change">v1.1 · 22 dic 2026 18:58 — Galerías de 3 fotos oficiales por modelo (frente, trasera/lateral e interior) con crédito y enlace a la marca en México; la Telluride usa material oficial de Kia mientras Kia México publica su galería.<br>
+    <p class="change">v1.2 · 22 dic 2026 — Highlights rehechos a pedido de Jaime: los mismos seis en las cuatro tarjetas y en el mismo orden (potencia híbrida con desglose gasolina/eléctrica, asientos, km/l, autonomía eléctrica, autonomía total y cajuela con 3 filas), con km/l y autonomía total en ciclo EPA combinado AWD para las cuatro; tabla comparativa alineada a las mismas cifras.<br>
+    v1.1 · 22 dic 2026 18:58 — Galerías de 3 fotos oficiales por modelo (frente, trasera/lateral e interior) con crédito y enlace a la marca en México; la Telluride usa material oficial de Kia mientras Kia México publica su galería.<br>
     v1.0 · 22 dic 2026 — Página nueva con solo los 2 finalistas (Mazda CX-90 PHEV, Grand Highlander) y los 2 pendientes (Telluride, Palisade), con clasificación enchufable / híbrida completa / mild hybrid verificada en fuentes de cada marca.</p>
   </footer>
 </main>
@@ -293,15 +314,17 @@ var ROWS = [
   ["Tipo de híbrido","Enchufable (PHEV)","Híbrida completa (HEV)","Híbrida completa turbo (HEV)","Híbrida completa turbo (HEV)"],
   ["¿Mild hybrid?","No","No","No","No"],
   ["¿Se enchufa?","Sí, J1772 corriente alterna. 240 V: 2 h 20 min; 120 V: toda la noche. Sin carga rápida DC ni Supercharger","No, nunca","No, nunca","No, nunca"],
-  ["Motor de gasolina","2.5 L atmosférico","2.5 L atmosférico","2.5 L turbo","2.5 L turbo (262 hp solo)"],
-  ["Potencia combinada","323 hp","245 hp","329 hp","329 hp"],
-  ["Torque","369 lb-pie combinado","177 lb-pie (motor de gasolina; Toyota no publica torque combinado)","339 lb-pie combinado","353 lb-pie combinado"],
+  ["Potencia híbrida combinada","323 hp","245 hp","329 hp","329 hp"],
+  ["Potencia gasolina / eléctrica","189 hp / 173 hp","186 hp / 180 hp adelante + 54 hp atrás","258 hp (2.5 turbo) / 72 hp","258 hp (2.5 turbo) / 72 hp; Hyundai MX declara 262 hp de gasolina"],
+  ["Torque","369 lb-pie combinado","177 lb-pie (motor de gasolina; Toyota no publica torque combinado)","339 lb-pie combinado","339 lb-pie combinado"],
   ["Transmisión / tracción","Automática 8 vel. / AWD","E-CVT / AWD","Automática 6 vel. / tracción por confirmar en México (EE. UU.: FWD o AWD)","Automática 6 vel. / AWD"],
-  ["Batería","17.8 kWh","1.4 kWh NiMH","1.65 kWh ion-litio","1.49 kWh ion-litio"],
-  ["Autonomía / rendimiento","42 km eléctricos EPA; 30.5 km/l combinado de laboratorio con carga","15.3 km/l en ciudad EPA (Limited AWD)","EE. UU. EPA: 31 mpg AWD ≈ 13.2 km/l combinado; 35 mpg FWD ≈ 14.9 km/l","17.71 km/l combinado oficial MX (laboratorio)"],
+  ["Batería","17.8 kWh","1.4 kWh NiMH","1.65 kWh ion-litio","1.49 kWh ion-litio (ficha MX)"],
+  ["Rendimiento km/l (EPA combinado AWD)","11.1 ya sin carga eléctrica; con carga diaria, trayectos cortos sin gasolina (laboratorio MX: 30.5 con carga)","14.5 (36 ciudad / 32 carretera mpg)","13.2 AWD; 14.9 FWD","12.8 AWD (laboratorio MX: 17.71)"],
+  ["Autonomía eléctrica","42 km EPA, enchufable","0 km: no se enchufa","0 km: no se enchufa","0 km: no se enchufa"],
+  ["Autonomía total estimada","≈805 km (tanque 70 L + carga, EPA)","≈940 km (tanque 65 L × EPA)","≈910 km AWD (tanque 69 L × EPA)","≈880 km AWD (tanque 72 L × EPA)"],
   ["Pasajeros / 2ª fila","7 · asientos capitán","7 · capitán con calefacción (XLE: 8 con banca)","7 · asientos capitán","7 · capitán con calefacción y ventilación"],
   ["Largo","5,100 mm","5,116 mm","5,060 mm","5,060 mm"],
-  ["Cajuela","423 L con 3 filas; 1,133 L con 3ª abatida","586 L con 3 filas; hasta 1,640 L","≈603 L con 3 filas (dato EE. UU.)","729 L con 3ª fila abatida (oficial MX)"],
+  ["Cajuela con 3 filas arriba","423 L (1,133 L con 3ª abatida)","586 L (hasta 1,640 L)","603 L (dato EE. UU.)","541 L (dato EE. UU.; MX publica 729 L con 3ª abatida)"],
   ["Audio","Bose 12 bocinas","JBL 11 bocinas","Por confirmar en México (Meridian en versiones altas de EE. UU.)","Bose 14 bocinas"],
   ["Garantía en México","6 años / 125,000 km","Confirmar en agencia","Básica 5 años / 100,000 km; tren motriz y batería HEV 7 años / 150,000 km (política Kia MX)","Básica 5 años / 100,000 km; tren motriz 7 años / 150,000 km"],
   ["Lo que falta","Confirmar carga en casa/edificio","Prueba comparada contra la Mazda","Precio, versiones y tracción en México; prueba en enero","Prueba de manejo"]
