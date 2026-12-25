@@ -108,6 +108,11 @@ section.view{padding:6px 0 10px}
 @media(min-width:1080px){.grid{grid-template-columns:1fr 1fr 1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
   box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card-photo{position:relative;height:190px;background:var(--surface-2);overflow:hidden}
+.card-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.card-photo .photo-note{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.62);color:#fff;border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:700;max-width:calc(100% - 20px)}
+.card-photo.placeholder{display:grid;place-items:center;color:var(--muted);font-weight:700;text-align:center;padding:16px}
+.no-link{font-size:.88rem;color:var(--brass);font-weight:700}
 .card-visual{position:relative;height:118px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 16px;color:#fff}
 .card-visual .zone{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
 .card-visual .type{font-size:.82rem;opacity:.92}
@@ -268,8 +273,9 @@ footer .changes{margin:4px 0 0;padding:0;list-style:none}
   <section class="view" id="view"></section>
 
   <footer>
-    <p style="margin:0">Apartamentos Jaime y Jennifer · v1.1 · Última actualización: 20 dic 2026</p>
+    <p style="margin:0">Apartamentos Jaime y Jennifer · v1.2 · Última actualización: 25 dic 2026 16:25 CST</p>
     <ul class="changes">
+      <li>v1.2 — 25 dic 2026 16:25 CST — Foto visible en cada tarjeta (del anuncio o referencial del desarrollo, indicada en la foto) y link directo donde se encontró; Cerrada de Castilla y Valle de Málaga ganaron link. Sin link directo aún: Rancho Santa Fe, Áurea, Hacienda La Ermita y Castorena 590 (nota “link por conseguir”).</li>
       <li>v1.1 — 20 dic 2026 — Se agregaron 2 propuestas de Facebook (13 La Enramada · Lomas Country Club y 14 Casa frente a Paseo Interlomas); total 14 propuestas. Pendiente: un tercer enlace de Facebook quedó sin resolver y no se agregó.</li>
       <li>v1.0 — 20 dic 2026 — Sitio compartido para Jaime y Jennifer: cola personal por calificar, favoritos combinados, histórico con estados y ¿Llamamos?, con 6 departamentos y 6 casas en conjunto cerrado.</li>
     </ul>
@@ -301,53 +307,53 @@ var PERSON_ENTRY = "entry.243562830";
 var LLAMAMOS_ENTRY = "entry.119823614";
 
 var PROPS = [
- {id:"orun", n:1, name:"Orun Palace", short:"1 Orun Palace", zone:"Bosque Real", zoneLabel:"Bosque Real", type:"depto",
+ {id:"orun", photo:"https://assets.easybroker.com/property_images/6350756/112980268/EB-XK0756.jpeg?s=66926bb1475a1c26&version=1793818560", photoNote:"Foto referencial de Orun Palace", n:1, name:"Orun Palace", short:"1 Orun Palace", zone:"Bosque Real", zoneLabel:"Bosque Real", type:"depto",
   price:8000000, m2:210, rec:"3", estac:null, entry:"entry.1250262634", trato:"Sí", contact:null,
   features:"Terraza privada y espacios amplios en Bosque Real.",
   link:"https://www.inmuebles24.com/propiedades/clasificado/veclappa-departamento-en-venta-en-orun-palace-bosque-real-151644570.html"},
- {id:"avivia", n:2, name:"Avivia", short:"2 Avivia", zone:"Bosque Real", zoneLabel:"Bosque Real", type:"depto",
+ {id:"avivia", photo:"https://assets.easybroker.com/property_images/5618315/97838719/EB-UO8315.jpeg?version=1761863602", photoNote:"Foto referencial de Avivia Bosque Real", n:2, name:"Avivia", short:"2 Avivia", zone:"Bosque Real", zoneLabel:"Bosque Real", type:"depto",
   price:12500000, m2:237, rec:"3", estac:2, entry:"entry.1030236193", trato:"Sí", contact:null,
   features:"Amplia terraza en piso 19, vistas altas sobre Bosque Real.",
   link:"https://www.inmuebles24.com/propiedades/clasificado/veclapin-avivia-bosque-real-una-residencia-en-las-alturas-con-150572853.html"},
- {id:"rancho", n:3, name:"Rancho Santa Fe", short:"3 Rancho Santa Fe", zone:"Santa Fe", zoneLabel:"Santa Fe", type:"depto",
+ {id:"rancho", photo:"https://assets.easybroker.com/property_images/5532625/96090096/EB-UG2625.jpeg?version=1758569064", photoNote:"Foto referencial de Santa Fe · link por conseguir", n:3, name:"Rancho Santa Fe", short:"3 Rancho Santa Fe", zone:"Santa Fe", zoneLabel:"Santa Fe", type:"depto",
   price:12300000, m2:210, rec:"3", estac:3, entry:"entry.1605370750", trato:"Sí", contact:null,
   features:"Terrazas en comedor y recámaras; tres cajones de estacionamiento.", link:null},
- {id:"aquario", n:4, name:"Aquario", short:"4 Aquario", zone:"Interlomas", zoneLabel:"Interlomas", type:"depto",
+ {id:"aquario", photo:"https://http2.mlstatic.com/D_NQ_NP_2X_732099-MLM121923855237_112026-E-departamento-en-venta-residencial-aquario-interlomas-226m2-3-recamaras-cada-una-con-vestidor.webp", photoNote:"Foto del anuncio", n:4, name:"Aquario", short:"4 Aquario", zone:"Interlomas", zoneLabel:"Interlomas", type:"depto",
   price:6700000, m2:226, rec:"3", estac:2, entry:"entry.411341004", trato:"Sí", contact:null,
   features:"Terraza en piso 17; el precio por metro más bajo de la lista.",
   link:"https://www.inmuebles24.com/propiedades/clasificado/veclappa-departamento-en-venta-residencial-aquario-interlomas-151668365.html"},
- {id:"aurea", n:5, name:"Áurea Residences", short:"5 Áurea Residences", zone:"Interlomas", zoneLabel:"Interlomas", type:"depto",
+ {id:"aurea", photo:"https://img10.naventcdn.com/avisos/resize/18/01/50/86/78/42/1200x1200/1627094784.jpg?isFirstImage=true", photoNote:"Foto referencial de Áurea Residences · link por conseguir", n:5, name:"Áurea Residences", short:"5 Áurea Residences", zone:"Interlomas", zoneLabel:"Interlomas", type:"depto",
   price:13900000, m2:200, rec:"3", estac:2, entry:"entry.1234393324", trato:"Sí", contact:null,
   features:"Amplia terraza en desarrollo nuevo de Interlomas.", link:null},
- {id:"finestre", n:6, name:"Finestre", short:"6 Finestre", zone:"Interlomas", zoneLabel:"Interlomas", type:"depto",
+ {id:"finestre", photo:"https://img10.naventcdn.com/avisos/resize/18/01/50/41/84/09/1200x1200/1617712226.jpg?isFirstImage=true", photoNote:"Foto referencial de Finestre", n:6, name:"Finestre", short:"6 Finestre", zone:"Interlomas", zoneLabel:"Interlomas", type:"depto",
   price:7200000, m2:261, rec:null, estac:null, entry:"entry.2145256051", trato:"Sí", contact:null,
   features:"Piso 3, 261 m² junto al Lomas Country Club; recámaras y cajones por confirmar.",
   link:"https://euro-real-estate.easybroker.com/property/dpartamentos-venta-en-finestre-lomas-country-club-interlomas"},
- {id:"amapolas", n:7, name:"Casa Real de Amapolas", short:"7 Casa Real de Amapolas", zone:"Bosque Real", zoneLabel:"Bosque Real", type:"casa",
+ {id:"amapolas", photo:"https://propiedadescom.s3.amazonaws.com/files/600x400/real-de-amapolas-bosque-real-huixquilucan-mexico-26633140-foto-01.png", photoNote:"Foto referencial de Real de Amapolas", n:7, name:"Casa Real de Amapolas", short:"7 Casa Real de Amapolas", zone:"Bosque Real", zoneLabel:"Bosque Real", type:"casa",
   price:13900000, m2:400, rec:"3 + oficina", estac:7, entry:"entry.1855466209", trato:"Sí", contact:"Jessica Gutierrez",
   features:"Jardín plano, chimenea, doble caseta de seguridad; la oficina puede ser 4ª recámara.",
   link:"https://www.inmuebles24.com/propiedades/clasificado/veclccpa-precio-oportunidad-increible-casa-en-bosque-real-en-146634203.html"},
- {id:"asturias", n:8, name:"Casa Residencial Asturias", short:"8 Casa Residencial Asturias", zone:"Interlomas", zoneLabel:"Interlomas", type:"casa",
+ {id:"asturias", photo:"https://images.proppit.com/properties/1628f930-b54c-11ee-8f82-7f36d04bc6a2/b6b7a379-df7e-49ae-a6ef-3b0eb17e8599.bin", photoNote:"Foto del anuncio", n:8, name:"Casa Residencial Asturias", short:"8 Casa Residencial Asturias", zone:"Interlomas", zoneLabel:"Interlomas", type:"casa",
   price:10800000, m2:278, rec:"3 + family", estac:3, entry:"entry.325674501", trato:"Sí", contact:null,
   features:"Conjunto de 20 casas con doble caseta; terraza y family room.",
   link:"https://www.icasas.mx/propiedad/7501-a4a3-1a082a7-7b412a9fb414-717d"},
- {id:"castilla", n:9, name:"Casa Cerrada de Castilla", short:"9 Casa Cerrada de Castilla", zone:"Interlomas", zoneLabel:"Interlomas", type:"casa",
+ {id:"castilla", photo:"https://img10.naventcdn.com/avisos/18/01/49/26/58/55/720x532/1622724082.jpg?isFirstImage=true", photoNote:"Foto del anuncio", n:9, name:"Casa Cerrada de Castilla", short:"9 Casa Cerrada de Castilla", zone:"Interlomas", zoneLabel:"Interlomas", type:"casa",
   price:13250000, m2:403, m2note:"lote", rec:"3 + family + estudio", estac:3, entry:"entry.1847289833", trato:"Por verificar", contact:null,
-  features:"Terraza techada y jardines; family y estudio dan cuartos extra.", link:null},
- {id:"malaga", n:10, name:"Casa Valle de Málaga 16", short:"10 Casa Valle de Málaga", zone:"Interlomas", zoneLabel:"Interlomas", type:"casa",
+  features:"Terraza techada y jardines; family y estudio dan cuartos extra.", link:"https://www.inmuebles24.com/propiedades/clasificado/veclcain-casa-en-venta-amplio-jardin-cerrada-de-castilla-149265855.html"},
+ {id:"malaga", photo:"https://cdn.propiedades.com/files/1200x507/Mexico-Interlomas-Valle-de-Malaga-Huixquilucan-2-25949083.jpeg", photoNote:"Foto del anuncio · publicación histórica, verificar vigencia", n:10, name:"Casa Valle de Málaga 16", short:"10 Casa Valle de Málaga", zone:"Interlomas", zoneLabel:"Interlomas", type:"casa",
   price:9800000, m2:390, rec:"4", estac:2, entry:"entry.905524412", trato:"No confirmado", contact:null,
-  features:"Cuatro recámaras y terraza de 50 m², doble filtro de seguridad. Anuncio con tiempo: verificar vigencia.", link:null},
- {id:"ermita", n:11, name:"Casa Hacienda La Ermita", short:"11 Casa Hacienda La Ermita", zone:"Interlomas", zoneLabel:"Interlomas", type:"casa",
+  features:"Cuatro recámaras y terraza de 50 m², doble filtro de seguridad. Anuncio con tiempo: verificar vigencia.", link:"https://propiedades.com/inmuebles/casa-en-venta-valle-de-malaga-interlomas-mexico-25949083"},
+ {id:"ermita", photo:"https://assets.easybroker.com/property_images/5748869/100645397/EB-VB8869.jpg?version=1768851726", photoNote:"Foto referencial de Interlomas · link por conseguir", n:11, name:"Casa Hacienda La Ermita", short:"11 Casa Hacienda La Ermita", zone:"Interlomas", zoneLabel:"Interlomas", type:"casa",
   price:10490000, m2:null, rec:"4 + depto. independiente", estac:4, entry:"entry.1095464616", trato:"No confirmado", contact:null,
   features:"Condominio de 15 casas con doble caseta; departamento independiente para visitas o familia.", link:null},
- {id:"castorena", n:12, name:"Casa Castorena 590", short:"12 Casa Castorena 590", zone:"Santa Fe", zoneLabel:"Santa Fe · Cuajimalpa", type:"casa",
+ {id:"castorena", photo:"https://storage.googleapis.com/luxxu/prod%2Fcasa-en-venta-en-avenida-jose-maria-castorena-con-3-banos-4-recamaras-y-350-metros-cuadrados-2.webp", photoNote:"Foto referencial de Castorena · link por conseguir", n:12, name:"Casa Castorena 590", short:"12 Casa Castorena 590", zone:"Santa Fe", zoneLabel:"Santa Fe · Cuajimalpa", type:"casa",
   price:11500000, m2:271, rec:"4", estac:2, entry:"entry.1047100788", trato:"Sí", contact:null,
   features:"Cuatro recámaras, vigilancia 24 h, cerca de Santa Fe.", link:null},
- {id:"enramada", n:13, name:"La Enramada · Lomas Country Club", short:"13 La Enramada", zone:"Interlomas", zoneLabel:"Interlomas · Lomas Country Club", type:"depto",
+ {id:"enramada", photo:"https://assets.easybroker.com/property_images/4899127/83309586/EB-RU9127.jpg?s=0869d7f46217fc85&version=1733377387", photoNote:"Foto referencial de La Enramada · fotos completas en el link de Facebook", n:13, name:"La Enramada · Lomas Country Club", short:"13 La Enramada", zone:"Interlomas", zoneLabel:"Interlomas · Lomas Country Club", type:"depto",
   price:9950000, m2:328.74, rec:"3", estac:3, entry:null, trato:"Por verificar", contact:"Sweet Home Bienes Raíces · 55 1855 0632", source:"Facebook",
   features:"Terraza de 102.30 m²; 3 recámaras con baño (principal con vestidor), family, medio baño de visitas, sala-comedor con bar y salida a terraza, cocina equipada, cuarto de lavado y cuarto de servicio con baño y entrada independiente. Bodega, amenidades completas y vigilancia 24 h.",
   link:"https://facebook.com/groups/1878242172196712/permalink/29923224137271806/"},
- {id:"paseo-interlomas", n:14, name:"Casa frente a Paseo Interlomas", short:"14 Casa Paseo Interlomas", zone:"Interlomas", zoneLabel:"Interlomas · frente a Paseo Interlomas", type:"casa",
+ {id:"paseo-interlomas", photo:null, photoNote:"Foto en el link de Facebook · toca Ver listado original", n:14, name:"Casa frente a Paseo Interlomas", short:"14 Casa Paseo Interlomas", zone:"Interlomas", zoneLabel:"Interlomas · frente a Paseo Interlomas", type:"casa",
   price:10600000, m2:290, m2note:"construcción", rec:"3", estac:3, entry:null, trato:"No confirmado", contact:"Ana Bravo · 55 1302 9415", source:"Facebook",
   features:"Terreno de 260 m² en conjunto cerrado de 11 casas, remodelada con acabados de lujo. Principal con baño y vestidor, secundarias comparten baño; sala-comedor, family, terraza, cocina, área de lavado y cuarto de servicio. Doble caseta de vigilancia.",
   link:"https://facebook.com/groups/464762796882394/permalink/41322537854011384/"}
@@ -537,7 +543,7 @@ function card(p, opts){
     : '<p class="contact">'+ICON.contact+'<span>Contacto: '+(p.link ? "en el listado, al hacer el primer contacto" : "por conseguir al primer contacto")+'</span></p>';
   var linkHtml = p.link
     ? '<a class="listing-link" href="'+esc(p.link)+'" target="_blank" rel="noopener">Ver listado original '+ICON.ext+'</a>'
-    : "";
+    : '<span class="no-link">Link por conseguir</span>';
   var combinedHtml = comb !== null
     ? '<div class="combined"><b>'+comb+'/10</b><div class="track"><div class="fill total" style="width:'+(comb*10)+'%"></div></div><span>puntuación de los dos</span></div>'
     : "";
@@ -549,7 +555,10 @@ function card(p, opts){
       rateHtml = '<details class="adjust"><summary>Ajustar mi calificación</summary>'+rateControls(p)+'</details>';
     }
   }
-  return '<article class="card" data-card="'+p.id+'">'+
+  var photoHtml = p.photo
+    ? '<div class="card-photo"><img src="'+esc(p.photo)+'" alt="Foto de '+esc(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'placeholder\');this.remove()">'+(p.photoNote?'<span class="photo-note">'+esc(p.photoNote)+'</span>':'')+'</div>'
+    : '<div class="card-photo placeholder"><span>Sin foto visible aquí<br><small>'+esc(p.photoNote||"link por conseguir")+'</small></span></div>';
+  return '<article class="card" data-card="'+p.id+'">'+ photoHtml +
     '<div class="card-visual '+zoneClass(p.zone)+'">'+
       (opts.rank ? '<span class="rank">#'+opts.rank+' de los dos</span>' : '')+
       '<div><div class="zone">'+esc(p.zoneLabel)+'</div><div class="type">'+typeLabel(p)+'</div></div>'+
