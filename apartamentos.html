@@ -6,9 +6,6 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>Apartamentos Jaime y Jennifer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme: light dark;
@@ -28,7 +25,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.45;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.45;
   padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 92px)}
 button{font:inherit;cursor:pointer;min-height:40px}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
@@ -39,7 +36,7 @@ a{color:var(--green)}
 .hero{background:linear-gradient(150deg,var(--green-2),var(--green) 68%);color:#f2f7f3;overflow:hidden;position:relative}
 .hero-inner{position:relative;padding-top:34px;padding-bottom:30px}
 .hero .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bcd8c9;margin:0 0 10px}
-.hero h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;margin:0 0 12px;font-weight:600;max-width:640px}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;margin:0 0 12px;font-weight:600;max-width:640px}
 .hero p.lead{margin:0 0 18px;color:#d7e8dd;max-width:620px;font-size:1.02rem}
 .criteria{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
 .criteria li{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
@@ -52,7 +49,7 @@ a{color:var(--green)}
 .who button:hover{background:rgba(255,255,255,.16)}
 .who button[aria-pressed="true"]{border-color:#f0c978;background:rgba(255,255,255,.18)}
 .who .avatar{flex:0 0 auto;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
-  font-family:"Newsreader",serif;font-size:1.5rem;font-weight:700;color:#fff}
+  font-family:Georgia,serif;font-size:1.5rem;font-weight:700;color:#fff}
 .who .a-jaime{background:var(--jaime)} .who .a-jennifer{background:var(--jennifer)}
 .who strong{display:block;font-size:1.15rem}
 .who small{color:#cfe2d6}
@@ -62,7 +59,7 @@ a{color:var(--green)}
 .dash{margin:-22px auto 0;position:relative;z-index:2}
 .dash-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
 .dash-head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
-.dash-head h2{font-family:"Newsreader",serif;font-size:1.45rem;margin:0}
+.dash-head h2{font-family:Georgia,serif;font-size:1.45rem;margin:0}
 .sync-note{font-size:.82rem;color:var(--muted)}
 .bars{display:grid;gap:14px}
 @media(min-width:820px){.bars{grid-template-columns:1.2fr 1fr 1fr}}
@@ -76,7 +73,7 @@ a{color:var(--green)}
 .counts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 @media(min-width:820px){.counts{grid-template-columns:repeat(4,1fr)}}
 .count{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.count b{display:block;font-size:1.5rem;font-family:"Newsreader",serif;line-height:1.1}
+.count b{display:block;font-size:1.5rem;font-family:Georgia,serif;line-height:1.1}
 .count span{font-size:.82rem;color:var(--muted)}
 
 /* ---------- Tabs ---------- */
@@ -92,7 +89,7 @@ a{color:var(--green)}
 
 section.view{padding:6px 0 10px}
 .view-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:10px 0 4px}
-.view-head h2{font-family:"Newsreader",serif;font-size:1.7rem;margin:0}
+.view-head h2{font-family:Georgia,serif;font-size:1.7rem;margin:0}
 .view-head p{margin:0;color:var(--muted)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px}
 .chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
@@ -123,7 +120,7 @@ section.view{padding:6px 0 10px}
 .v-santafe{background:linear-gradient(135deg,#274156,#3d6a8a)}
 .v-interlomas{background:linear-gradient(135deg,#7a3b22,#b05a34)}
 .card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{font-family:"Newsreader",serif;font-size:1.35rem;margin:0;line-height:1.15}
+.card h3{font-family:Georgia,serif;font-size:1.35rem;margin:0;line-height:1.15}
 .price-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .price{font-size:1.25rem;font-weight:800}
 .perm2{color:var(--muted);font-size:.85rem}
@@ -155,7 +152,7 @@ section.view{padding:6px 0 10px}
 .score-row .discarded{color:var(--danger);font-weight:700}
 .combined{display:flex;align-items:center;gap:12px;background:var(--surface-2);border:1px solid var(--line);
   border-radius:12px;padding:9px 12px}
-.combined b{font-family:"Newsreader",serif;font-size:1.35rem}
+.combined b{font-family:Georgia,serif;font-size:1.35rem}
 .combined .track{flex:1;height:9px}
 .combined span{font-size:.8rem;color:var(--muted)}
 
@@ -184,7 +181,7 @@ section.view{padding:6px 0 10px}
 /* empty + misc */
 .empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);
   padding:34px 22px;text-align:center;margin-top:16px}
-.empty h3{font-family:"Newsreader",serif;font-size:1.5rem;margin:0 0 8px}
+.empty h3{font-family:Georgia,serif;font-size:1.5rem;margin:0 0 8px}
 .empty p{color:var(--muted);margin:0 auto 16px;max-width:460px}
 .btn{border:0;border-radius:999px;background:var(--green);color:#fff;font-weight:800;padding:12px 22px;min-height:48px}
 .btn:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
@@ -217,20 +214,59 @@ section.view{padding:6px 0 10px}
 footer{margin:36px 0 8px;color:var(--muted);font-size:.72rem;line-height:1.6}
 footer .changes{margin:4px 0 0;padding:0;list-style:none}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== v2.0 Radar + Zonas (condensado) ===== */
+.hero-inner{padding-top:22px;padding-bottom:42px}
+.hero h1{font-size:clamp(1.7rem,5vw,2.6rem)}
+.hero p.lead{margin-bottom:14px;font-size:.98rem}
+.criteria{margin-bottom:16px}
+.who button{min-height:58px;padding:11px 14px}
+.who .avatar{width:38px;height:38px;font-size:1.15rem}
+.dash{margin-top:-30px}
+.counts{grid-template-columns:repeat(4,1fr);margin-top:0}
+@media(max-width:560px){.counts{gap:7px}.count{padding:10px 6px;text-align:center}.count b{font-size:1.35rem}.count span{font-size:.72rem}}
+.bars{margin-top:14px;gap:10px}
+.zone-grid{display:grid;gap:10px;margin-top:14px}
+@media(min-width:720px){.zone-grid{grid-template-columns:1fr 1fr}}
+.zone-card{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;
+ background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);color:var(--ink)}
+.zone-card b{font-size:1.12rem;display:block}
+.zone-card span{color:var(--muted);font-size:.88rem}
+.zone-card .chev{font-size:1.5rem;color:var(--muted)}
+.rows{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:14px;overflow:hidden}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);
+ padding:11px 14px;color:var(--ink);min-height:76px}
+.row:first-child{border-top:0}
+.row:active{background:var(--surface-2)}
+.thumb{width:56px;height:56px;border-radius:13px;object-fit:cover;flex:0 0 auto;background:var(--surface-2)}
+.thumb-ph{display:grid;place-items:center;color:var(--muted);font-size:.62rem;font-weight:700;text-align:center;padding:4px}
+.row-main{flex:1;min-width:0}
+.row-name{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-sub{color:var(--muted);font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.row-bar{height:5px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:7px;max-width:260px}
+.row-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--jaime),var(--brass),var(--jennifer))}
+.row-right{text-align:right;flex:0 0 auto}
+.row-price{font-weight:900;white-space:nowrap}
+.row-score{color:var(--muted);font-size:.78rem;font-weight:700;margin-top:3px;white-space:nowrap}
+.back-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:800;margin:8px 0 12px}
+.detail{max-width:760px;margin:0 auto}
+.detail .card-photo{height:min(320px,58vw)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0}
+.metric{background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:10px}
+.metric b{display:block;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metric span{font-size:.72rem;color:var(--muted)}
+.why{font-size:.93rem;margin:0}
+.why b{color:var(--green)}
+.verify{font-size:.9rem;color:var(--muted);margin:0}
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap hero-inner">
-    <svg class="hero-art" viewBox="0 0 480 220" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
-      <path d="M20 220V120h52v100M36 120V92h20v28M92 220V70h58v150M106 70V44h30v26M170 220V140l44-34 44 34v80M196 220v-44h36v44M278 220V96h54v124M292 96V72h26v24M352 220v-66l40-30 40 30v66M378 220v-38h28v38"/>
-      <path d="M104 92h12M126 92h12M104 116h12M126 116h12M104 140h12M126 140h12M292 122h12M314 122h12M292 148h12M314 148h12M38 142h16M38 166h16"/>
-      <circle cx="436" cy="42" r="17"/>
-    </svg>
     <p class="kicker">Bosque Real · Santa Fe · Interlomas</p>
     <h1>La casa que elijamos los dos</h1>
-    <p class="lead">Nuestro tablero compartido: cada quien califica a su ritmo, y aquí vemos juntos qué nos gusta, qué falta y a cuáles llamamos.</p>
+    <p class="lead">Resumen primero; el detalle de cada opción, solo al tocarla.</p>
     <ul class="criteria">
       <li>Más de 200 m²</li><li>Terraza grande</li><li>3+ recámaras</li>
       <li>2 estacionamientos</li><li>Trato directo</li><li>Calientito</li>
@@ -251,21 +287,22 @@ footer .changes{margin:4px 0 0;padding:0;list-style:none}
 
 <main class="wrap">
   <div class="dash">
-    <div class="dash-card" aria-label="Avance de calificación">
+    <div class="dash-card" aria-label="Resumen">
       <div class="dash-head">
         <h2>Cómo vamos</h2>
         <span class="sync-note" id="syncNote">Consultando calificaciones compartidas…</span>
       </div>
-      <div class="bars" id="bars"></div>
       <div class="counts" id="counts"></div>
+      <div class="bars" id="bars"></div>
     </div>
   </div>
 
   <nav class="tabs" aria-label="Vistas del tablero">
     <div class="tabs-inner" role="tablist">
-      <button class="tab" role="tab" data-view="cola" aria-selected="true">Mi cola<span class="badge" id="badgeCola">–</span></button>
-      <button class="tab" role="tab" data-view="favoritos" aria-selected="false">Favoritos de los dos</button>
-      <button class="tab" role="tab" data-view="historico" aria-selected="false">Histórico completo</button>
+      <button class="tab" role="tab" data-view="radar" aria-selected="true">Radar</button>
+      <button class="tab" role="tab" data-view="zonas" aria-selected="false">Zonas</button>
+      <button class="tab" role="tab" data-view="cola" aria-selected="false">Mi cola<span class="badge" id="badgeCola">–</span></button>
+      <button class="tab" role="tab" data-view="favoritos" aria-selected="false">Favoritos</button>
       <button class="tab" role="tab" data-view="llamamos" aria-selected="false">¿Llamamos?<span class="badge" id="badgeLlamamos">0</span></button>
     </div>
   </nav>
@@ -273,8 +310,9 @@ footer .changes{margin:4px 0 0;padding:0;list-style:none}
   <section class="view" id="view"></section>
 
   <footer>
-    <p style="margin:0">Apartamentos Jaime y Jennifer · v1.2 · Última actualización: 25 dic 2026 16:25 CST</p>
+    <p style="margin:0">Apartamentos Jaime y Jennifer · v2.0 · Última actualización: 26 dic 2026 12:44 CST</p>
     <ul class="changes">
+      <li>v2.0 — 26 dic 2026 12:44 CST — Rediseño condensado Mezcla A+C: resumen gerencial, Radar de filas comparables y entrada por zonas; el detalle completo de cada opción vive al tocarla. Mismos datos, fotos, links y calificaciones.</li>
       <li>v1.2 — 25 dic 2026 16:25 CST — Foto visible en cada tarjeta (del anuncio o referencial del desarrollo, indicada en la foto) y link directo donde se encontró; Cerrada de Castilla y Valle de Málaga ganaron link. Sin link directo aún: Rancho Santa Fe, Áurea, Hacienda La Ermita y Castorena 590 (nota “link por conseguir”).</li>
       <li>v1.1 — 20 dic 2026 — Se agregaron 2 propuestas de Facebook (13 La Enramada · Lomas Country Club y 14 Casa frente a Paseo Interlomas); total 14 propuestas. Pendiente: un tercer enlace de Facebook quedó sin resolver y no se agregó.</li>
       <li>v1.0 — 20 dic 2026 — Sitio compartido para Jaime y Jennifer: cola personal por calificar, favoritos combinados, histórico con estados y ¿Llamamos?, con 6 departamentos y 6 casas en conjunto cerrado.</li>
@@ -297,8 +335,8 @@ footer .changes{margin:4px 0 0;padding:0;list-style:none}
   <span id="toastText"></span>
   <button type="button" id="toastUndo">Deshacer</button>
 </div>
-
 <script>
+
 "use strict";
 /* ================= Datos ================= */
 var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfIPRRscNdwGp-v5jJ_c4GfRXwADBDm0gdQaVaQ6mTKAfiWOw/formResponse";
@@ -375,7 +413,8 @@ function loadLocal(){
 }
 var state = loadLocal();
 var remote = { ratings:{Jaime:{},Jennifer:{}}, llamamos:{Jaime:{},Jennifer:{}}, crm:{}, loaded:false };
-var view = "cola";
+var view = "radar";
+var detailId = null;
 var filterType = "todos", filterZone = "todas", sortBy = "recomendadas";
 var lastAction = null, toastTimer = null, sendTimer = null, sending = false;
 
@@ -424,11 +463,21 @@ function staticStars(v){
   return '<span class="stars-static" aria-label="'+v+' de 5 estrellas">'+s+'</span>';
 }
 
-/* ================= Render: dashboard ================= */
+
+/* ================= Render: resumen ================= */
+function favoritesCount(){
+  return PROPS.filter(function(p){ var c=combined(p); return c!==null && c>=8; }).length;
+}
 function renderDash(){
   var j = ratedCount("Jaime"), f = ratedCount("Jennifer"), total = PROPS.length;
-  var both = PROPS.filter(function(p){ return rating("Jaime",p.id)!==null && rating("Jennifer",p.id)!==null; }).length;
+  var pending = state.person ? (total - ratedCount(state.person))
+    : PROPS.filter(function(p){ return rating("Jaime",p.id)===null || rating("Jennifer",p.id)===null; }).length;
   var callYes = PROPS.filter(function(p){ return llamamos("Jaime",p.id)===true || llamamos("Jennifer",p.id)===true; }).length;
+  document.getElementById("counts").innerHTML =
+    '<div class="count"><b>'+total+'</b><span>opciones</span></div>'+
+    '<div class="count"><b>'+pending+'</b><span>por calificar'+(state.person?' · '+state.person:'')+'</span></div>'+
+    '<div class="count"><b>'+favoritesCount()+'</b><span>favoritos 8+/10</span></div>'+
+    '<div class="count"><b>'+callYes+'</b><span>llamamos</span></div>';
   function bar(cls,label,done,of,note){
     var pct = of ? Math.round(done/of*100) : 0;
     return '<div class="bar-row"><div class="bar-top"><strong>'+label+'</strong><span>'+note+'</span></div>'+
@@ -436,14 +485,8 @@ function renderDash(){
       '<div class="fill '+cls+'" style="width:'+pct+'%"></div></div></div>';
   }
   document.getElementById("bars").innerHTML =
-    bar("total","Avance de los dos", j+f, total*2, (j+f)+" de "+(total*2)+" calificaciones") +
     bar("jaime","Jaime", j, total, j+" calificadas · faltan "+(total-j)) +
     bar("jennifer","Jennifer", f, total, f+" calificadas · faltan "+(total-f));
-  document.getElementById("counts").innerHTML =
-    '<div class="count"><b>'+total+'</b><span>propuestas en el tablero</span></div>'+
-    '<div class="count"><b>'+both+'</b><span>calificadas por ambos</span></div>'+
-    '<div class="count"><b>'+(total-both)+'</b><span>esperan a alguno de los dos</span></div>'+
-    '<div class="count"><b>'+callYes+'</b><span>con un “sí, llamamos”</span></div>';
   document.getElementById("subJaime").textContent =
     (total-j) ? "Te faltan "+(total-j)+" por calificar" : "Ya calificaste todas";
   document.getElementById("subJennifer").textContent =
@@ -454,7 +497,6 @@ function renderDash(){
   document.getElementById("btnJennifer").setAttribute("aria-pressed", state.person==="Jennifer" ? "true":"false");
   renderSendBar();
 }
-
 function renderSendBar(){
   var bar = document.getElementById("sendbar");
   if(!state.person){ bar.hidden = true; return; }
@@ -465,8 +507,7 @@ function renderSendBar(){
   var title = document.getElementById("sendTitle"), sub = document.getElementById("sendSub"),
       btn = document.getElementById("sendBtn");
   if(sending){
-    title.textContent = "Enviando tus calificaciones…";
-    sub.textContent = "Un momento.";
+    title.textContent = "Enviando tus calificaciones…"; sub.textContent = "Un momento.";
   } else if(complete && sent){
     title.textContent = "Calificaciones enviadas ✓";
     sub.textContent = state.person + ": " + total + " de " + total + " · ya están en el tablero compartido. Si cambias algo, se reenvían.";
@@ -481,12 +522,36 @@ function renderSendBar(){
   btn.textContent = sent ? "Reenviar mis calificaciones" : "Enviar mis calificaciones";
 }
 
-/* ================= Render: tarjetas ================= */
+/* ================= Filas Radar / detalle ================= */
 function zoneClass(z){ return z==="Bosque Real" ? "v-bosque" : (z==="Santa Fe" ? "v-santafe" : "v-interlomas"); }
 function typeLabel(p){ return p.type==="casa" ? "Casa en conjunto cerrado" : "Departamento"; }
 function crmLabel(p){
   var raw = (remote.crm[p.id] || "nuevo").toString().trim().toLowerCase();
   return CRM_LABELS[raw] || (raw.charAt(0).toUpperCase() + raw.slice(1));
+}
+function scoreTxt(person,p){
+  var v = rating(person,p.id);
+  return v===null ? "—" : (v===0 ? "✕" : v+"/5");
+}
+function row(p, rank){
+  var comb = combined(p);
+  var sub = p.zoneLabel + (p.m2 ? " · "+p.m2+" m²"+(p.m2note?" "+p.m2note:"") : " · m² por confirmar")
+          + (p.rec ? " · "+p.rec+" rec." : "");
+  var thumb = p.photo
+    ? '<img class="thumb" src="'+esc(p.photo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<span class=&quot;thumb thumb-ph&quot;>Sin foto</span>\'">'
+    : '<span class="thumb thumb-ph">Foto en el link</span>';
+  var score = comb!==null ? comb+"/10 de los dos"
+    : "Jaime "+scoreTxt("Jaime",p)+" · Jennifer "+scoreTxt("Jennifer",p);
+  if(llamamos("Jaime",p.id)===true || llamamos("Jennifer",p.id)===true) score += " · ☎ llamamos";
+  return '<button type="button" class="row" data-detail="'+p.id+'" aria-label="Ver detalle de '+esc(p.name)+'">'+thumb+
+    '<span class="row-main"><span class="row-name">'+(rank?"#"+rank+" · ":"")+esc(p.name)+'</span>'+
+    '<span class="row-sub" style="display:block">'+esc(sub)+'</span>'+
+    (comb!==null ? '<span class="row-bar" style="display:block"><i style="width:'+(comb*10)+'%"></i></span>' : '')+
+    '</span><span class="row-right"><span class="row-price">'+money(p.price)+'</span>'+
+    '<span class="row-score" style="display:block">'+score+'</span></span></button>';
+}
+function rows(list, ranked){
+  return '<div class="rows">' + list.map(function(p,i){ return row(p, ranked?i+1:null); }).join("") + '</div>';
 }
 function scoreRow(person,p){
   var v = rating(person,p.id);
@@ -522,17 +587,23 @@ function llamamosControls(p){
     '<button type="button" class="no" data-call="no" data-id="'+p.id+'" aria-pressed="'+(mine===false)+'">No</button></span>'+
     (otherTxt ? '<span class="others">'+otherTxt+'</span>' : '')+'</div>';
 }
-function card(p, opts){
-  opts = opts || {};
+function detailCard(p){
   var comb = combined(p);
-  var specs = "";
-  if(p.m2) specs += '<span>'+ICON.area+p.m2+' m²'+(p.m2note?" "+p.m2note:"")+'</span>';
-  if(p.rec) specs += '<span>'+ICON.bed+p.rec+' rec.</span>';
-  if(p.estac) specs += '<span>'+ICON.car+p.estac+' estac.</span>';
-  var perm2 = p.m2 && !p.m2note ? '<span class="perm2">'+money(Math.round(p.price/p.m2))+' / m²</span>' : "";
-  var tratoTag = p.trato==="Sí"
-    ? '<span class="tag">Trato directo</span>'
-    : '<span class="tag warn">Trato directo: '+esc(p.trato.toLowerCase())+'</span>';
+  var perm2 = p.m2 && !p.m2note ? money(Math.round(p.price/p.m2)) : "—";
+  function metric(b,label){ return '<div class="metric"><b>'+esc(b)+'</b><span>'+label+'</span></div>'; }
+  var metrics = '<div class="metrics">'+
+    metric(money(p.price),"precio")+
+    metric(p.m2 ? p.m2+" m²"+(p.m2note?" "+p.m2note:"") : "Por confirmar","superficie")+
+    metric(perm2,"$/m²")+
+    metric(p.rec ? p.rec+" rec." : "Por confirmar","recámaras")+
+    metric(p.estac ? String(p.estac) : "Por confirmar","estacionamientos")+
+    metric(p.trato==="Sí" ? "Trato directo" : p.trato,"trato")+'</div>';
+  var verify = ["calientito"];
+  if(p.trato!=="Sí") verify.push("trato directo ("+p.trato.toLowerCase()+")");
+  if(!p.link) verify.push("link directo del anuncio");
+  if(!p.m2) verify.push("metros");
+  if(!p.rec) verify.push("recámaras");
+  if(!p.estac) verify.push("estacionamientos");
   var callJ = llamamos("Jaime",p.id)===true, callF = llamamos("Jennifer",p.id)===true;
   var callTag = (callJ && callF) ? '<span class="tag call">Ambos: sí llamamos</span>'
               : callJ ? '<span class="tag call">Jaime: sí llamamos</span>'
@@ -547,53 +618,97 @@ function card(p, opts){
   var combinedHtml = comb !== null
     ? '<div class="combined"><b>'+comb+'/10</b><div class="track"><div class="fill total" style="width:'+(comb*10)+'%"></div></div><span>puntuación de los dos</span></div>'
     : "";
-  var rateHtml = "";
-  if(state.person){
-    if(opts.rateOpen){
-      rateHtml = '<div class="rate-box"><p class="rate-label">Tu calificación, '+state.person+':</p>'+rateControls(p)+'</div>';
-    } else {
-      rateHtml = '<details class="adjust"><summary>Ajustar mi calificación</summary>'+rateControls(p)+'</details>';
-    }
-  }
   var photoHtml = p.photo
     ? '<div class="card-photo"><img src="'+esc(p.photo)+'" alt="Foto de '+esc(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'placeholder\');this.remove()">'+(p.photoNote?'<span class="photo-note">'+esc(p.photoNote)+'</span>':'')+'</div>'
     : '<div class="card-photo placeholder"><span>Sin foto visible aquí<br><small>'+esc(p.photoNote||"link por conseguir")+'</small></span></div>';
-  return '<article class="card" data-card="'+p.id+'">'+ photoHtml +
+  return '<button type="button" class="back-btn" data-back="1">‹ Volver a la lista</button>'+
+    '<article class="card detail" data-card="'+p.id+'">'+ photoHtml +
     '<div class="card-visual '+zoneClass(p.zone)+'">'+
-      (opts.rank ? '<span class="rank">#'+opts.rank+' de los dos</span>' : '')+
       '<div><div class="zone">'+esc(p.zoneLabel)+'</div><div class="type">'+typeLabel(p)+'</div></div>'+
       (p.type==="casa" ? ICON.house : ICON.building)+
     '</div>'+
     '<div class="card-body">'+
-      '<h3>'+esc(p.name)+'</h3>'+
-      '<div class="price-row"><span class="price">'+money(p.price)+'</span>'+perm2+'</div>'+
-      (specs ? '<div class="specs">'+specs+'</div>' : '')+
-      '<p class="features">'+esc(p.features)+'</p>'+
-      '<div class="meta-line">'+sourceTag+tratoTag+callTag+'<span class="tag crm">Estado: '+esc(crmLabel(p))+'</span></div>'+
+      '<h3>'+esc(p.name)+'</h3>'+ metrics +
+      '<p class="why"><b>Por qué sí:</b> '+esc(p.features)+'</p>'+
+      '<p class="verify"><b>Verificar:</b> '+esc(verify.join(", "))+'.</p>'+
+      '<div class="meta-line">'+sourceTag+callTag+'<span class="tag crm">Estado: '+esc(crmLabel(p))+'</span></div>'+
       contactHtml + linkHtml +
       '<div class="scores">'+scoreRow("Jaime",p)+scoreRow("Jennifer",p)+combinedHtml+'</div>'+
-      rateHtml +
-      (state.person ? llamamosControls(p) : '')+
+      (state.person
+        ? '<div class="rate-box"><p class="rate-label">Tu calificación, '+state.person+':</p>'+rateControls(p)+'</div>'+llamamosControls(p)
+        : '<p class="verify">Elige arriba “Soy Jaime” o “Soy Jennifer” para calificar y marcar ¿llamamos?</p>')+
     '</div></article>';
 }
 function emptyBox(title, text, btnView, btnLabel){
   return '<div class="empty"><h3>'+title+'</h3><p>'+text+'</p>'+
     (btnView ? '<button class="btn" type="button" data-goto="'+btnView+'">'+btnLabel+'</button>' : '')+'</div>';
 }
-
-/* ================= Render: vistas ================= */
-function renderView(){
-  var el = document.getElementById("view");
-  document.querySelectorAll(".tab").forEach(function(t){
-    t.setAttribute("aria-selected", t.getAttribute("data-view")===view ? "true":"false");
-  });
-  if(view === "cola") el.innerHTML = viewCola();
-  else if(view === "favoritos") el.innerHTML = viewFavoritos();
-  else if(view === "historico") el.innerHTML = viewHistorico();
-  else el.innerHTML = viewLlamamos();
-}
 function head(title, sub){
   return '<div class="view-head"><h2>'+title+'</h2><p>'+sub+'</p></div>';
+}
+function filteredSorted(){
+  var list = PROPS.filter(function(p){
+    return (filterType==="todos" || p.type===filterType) &&
+           (filterZone==="todas" || p.zone===filterZone);
+  });
+  if(sortBy==="precio-asc") list.sort(function(a,b){return a.price-b.price;});
+  else if(sortBy==="precio-desc") list.sort(function(a,b){return b.price-a.price;});
+  else if(sortBy==="perm2") list.sort(function(a,b){
+    var pa=a.m2&&!a.m2note?a.price/a.m2:Infinity, pb=b.m2&&!b.m2note?b.price/b.m2:Infinity;
+    return pa-pb;});
+  else if(sortBy==="m2") list.sort(function(a,b){return (b.m2||0)-(a.m2||0);});
+  else list.sort(function(a,b){
+    var ca=combined(a), cb=combined(b);
+    if(ca===null && cb===null) return a.n-b.n;
+    if(ca===null) return 1; if(cb===null) return -1;
+    return cb-ca || a.price-b.price;
+  });
+  return list;
+}
+function filtersHtml(){
+  function chip(group,val,label,current){
+    return '<button type="button" class="chip" data-filter="'+group+'" data-value="'+val+'" aria-pressed="'+(current===val)+'">'+label+'</button>';
+  }
+  return '<div class="filters" aria-label="Filtros">'+
+    chip("zone","todas","Todo",filterZone)+chip("zone","Bosque Real","Bosque Real",filterZone)+
+    chip("zone","Santa Fe","Santa Fe",filterZone)+chip("zone","Interlomas","Interlomas",filterZone)+
+    '<span class="sep" aria-hidden="true"></span>'+
+    chip("type","todos","Depto + casa",filterType)+chip("type","depto","Departamentos",filterType)+chip("type","casa","Casas en cerrada",filterType)+
+    '<select id="sortSel" aria-label="Ordenar">'+
+      '<option value="recomendadas"'+(sortBy==="recomendadas"?" selected":"")+'>Orden: favoritos primero</option>'+
+      '<option value="precio-asc"'+(sortBy==="precio-asc"?" selected":"")+'>Precio: menor a mayor</option>'+
+      '<option value="precio-desc"'+(sortBy==="precio-desc"?" selected":"")+'>Precio: mayor a menor</option>'+
+      '<option value="perm2"'+(sortBy==="perm2"?" selected":"")+'>$/m²: menor a mayor</option>'+
+      '<option value="m2"'+(sortBy==="m2"?" selected":"")+'>Más metros</option>'+
+    '</select></div>';
+}
+
+/* ================= Vistas ================= */
+function viewRadar(){
+  var list = filteredSorted();
+  var html = head("Radar", list.length+" opciones · toca una para ver el detalle y calificar.");
+  html += filtersHtml();
+  html += list.length ? rows(list,false)
+    : emptyBox("Nada con ese filtro","Prueba con otra zona o tipo.",null,null);
+  return html;
+}
+function viewZonas(){
+  var groups = [
+    {key:"Bosque Real", label:"Bosque Real", test:function(p){return p.zone==="Bosque Real";}},
+    {key:"Interlomas", label:"Interlomas", test:function(p){return p.zone==="Interlomas";}},
+    {key:"Santa Fe", label:"Santa Fe", test:function(p){return p.zone==="Santa Fe";}},
+    {key:"casa", label:"Casas en cerrada", test:function(p){return p.type==="casa";}}
+  ];
+  var html = head("Zonas","Primero la zona; dentro, la misma lista compacta del Radar.");
+  html += '<div class="zone-grid">' + groups.map(function(g){
+    var list = PROPS.filter(g.test);
+    var prices = list.map(function(p){return p.price;});
+    var range = "$"+(Math.min.apply(null,prices)/1000000).toFixed(1)+"–$"+(Math.max.apply(null,prices)/1000000).toFixed(1)+"M";
+    var attr = g.key==="casa" ? 'data-zone-entry="casa"' : 'data-zone-entry="'+g.key+'"';
+    return '<button type="button" class="zone-card" '+attr+'><span><b>'+g.label+'</b>'+
+      '<span>'+list.length+' opciones · '+range+'</span></span><span class="chev">›</span></button>';
+  }).join("") + '</div>';
+  return html;
 }
 function viewCola(){
   if(!state.person){
@@ -603,17 +718,17 @@ function viewCola(){
   var pending = PROPS.filter(function(p){ return rating(state.person,p.id)===null; });
   var done = PROPS.length - pending.length;
   var html = head("Mi cola · "+state.person,
-    pending.length ? "Te faltan "+pending.length+" por calificar. Toca las estrellas o descarta; la tarjeta sale de tu cola."
+    pending.length ? "Te faltan "+pending.length+" por calificar. Toca una, mira el detalle y califica."
                    : "No te falta ninguna.");
   if(!pending.length){
     html += emptyBox("¡Ya calificaste todo, "+state.person+"!",
       "Calificaste las "+PROPS.length+" propuestas. Mira cómo quedó el ranking de los dos o revisa a cuáles llamamos.",
       "favoritos","Ver favoritos de los dos");
   } else {
-    html += '<div class="grid">' + pending.map(function(p){ return card(p,{rateOpen:true}); }).join("") + '</div>';
+    html += rows(pending,false);
   }
   if(done && pending.length){
-    html += '<p style="color:var(--muted);margin-top:18px">Ya llevas '+done+' de '+PROPS.length+'. Las calificadas están en el histórico, por si quieres ajustar alguna.</p>';
+    html += '<p style="color:var(--muted);margin-top:18px">Ya llevas '+done+' de '+PROPS.length+'. Las calificadas están en el Radar, por si quieres ajustar alguna.</p>';
   }
   return html;
 }
@@ -628,58 +743,18 @@ function viewFavoritos(){
   var html = head("Favoritos de los dos",
     both.length ? "Ranking por puntuación combinada Jaime + Jennifer, sobre 10."
                 : "Aquí aparecerá el ranking en cuanto ambos califiquen la misma propuesta.");
-  if(both.length){
-    html += '<div class="grid">' + both.map(function(p,i){ return card(p,{rank:i+1}); }).join("") + '</div>';
-  } else {
-    html += emptyBox("Todavía no hay ranking",
-      "Falta que Jaime y Jennifer califiquen al menos una propuesta en común. Cada quien tiene su cola en la primera pestaña.",
+  if(both.length) html += rows(both,true);
+  else html += emptyBox("Todavía no hay ranking",
+      "Falta que Jaime y Jennifer califiquen al menos una propuesta en común. Cada quien tiene su cola.",
       "cola","Ir a mi cola");
-  }
   if(oneOnly.length){
     html += '<div class="view-head" style="margin-top:28px"><h2 style="font-size:1.35rem">Casi: falta uno de los dos</h2>'+
-      '<p>Ya tiene una calificación; entra al ranking cuando el otro califique.</p></div>';
-    html += '<div class="grid">' + oneOnly.map(function(p){ return card(p,{}); }).join("") + '</div>';
+      '<p>Ya tiene una calificación; entra al ranking cuando el otro califique.</p></div>' + rows(oneOnly,false);
   }
   if(discarded.length){
     html += '<div class="view-head" style="margin-top:28px"><h2 style="font-size:1.35rem">Descartadas por alguno</h2>'+
-      '<p>Quedan en el histórico, fuera del ranking.</p></div>';
-    html += '<div class="grid">' + discarded.map(function(p){ return card(p,{}); }).join("") + '</div>';
+      '<p>Quedan en el Radar, fuera del ranking.</p></div>' + rows(discarded,false);
   }
-  return html;
-}
-function viewHistorico(){
-  var list = PROPS.filter(function(p){
-    return (filterType==="todos" || p.type===filterType) &&
-           (filterZone==="todas" || p.zone===filterZone);
-  });
-  if(sortBy==="precio-asc") list.sort(function(a,b){return a.price-b.price;});
-  else if(sortBy==="precio-desc") list.sort(function(a,b){return b.price-a.price;});
-  else if(sortBy==="m2") list.sort(function(a,b){return (b.m2||0)-(a.m2||0);});
-  else list.sort(function(a,b){
-    var ca=combined(a), cb=combined(b);
-    if(ca===null && cb===null) return a.n-b.n;
-    if(ca===null) return 1; if(cb===null) return -1;
-    return cb-ca;
-  });
-  function chip(group,val,label,current){
-    return '<button type="button" class="chip" data-filter="'+group+'" data-value="'+val+'" aria-pressed="'+(current===val)+'">'+label+'</button>';
-  }
-  var html = head("Histórico completo",
-    "Las "+PROPS.length+" propuestas con calificaciones, estado y contacto. Nada se pierde: lo descartado también queda aquí.");
-  html += '<div class="filters" aria-label="Filtros">'+
-    chip("type","todos","Todo",filterType)+chip("type","depto","Departamentos",filterType)+chip("type","casa","Casas en conjunto",filterType)+
-    '<span class="sep" aria-hidden="true"></span>'+
-    chip("zone","todas","Todas las zonas",filterZone)+chip("zone","Bosque Real","Bosque Real",filterZone)+
-    chip("zone","Santa Fe","Santa Fe",filterZone)+chip("zone","Interlomas","Interlomas",filterZone)+
-    '<select id="sortSel" aria-label="Ordenar">'+
-      '<option value="recomendadas"'+(sortBy==="recomendadas"?" selected":"")+'>Orden: favoritos primero</option>'+
-      '<option value="precio-asc"'+(sortBy==="precio-asc"?" selected":"")+'>Precio: menor a mayor</option>'+
-      '<option value="precio-desc"'+(sortBy==="precio-desc"?" selected":"")+'>Precio: mayor a menor</option>'+
-      '<option value="m2"'+(sortBy==="m2"?" selected":"")+'>Más metros</option>'+
-    '</select></div>';
-  html += list.length
-    ? '<div class="grid">' + list.map(function(p){ return card(p,{}); }).join("") + '</div>'
-    : emptyBox("Nada con ese filtro","Prueba con otro tipo o zona.",null,null);
   return html;
 }
 function viewLlamamos(){
@@ -693,12 +768,26 @@ function viewLlamamos(){
     "Donde alguno de los dos dijo sí. Si ambos dicen sí, es prioridad para el primer contacto y agendar cita.");
   if(!yes.length){
     html += emptyBox("Nadie ha dicho “sí, llamamos” todavía",
-      "En cada tarjeta, junto a tu calificación, marca ¿Llamamos? Sí/No. Las que tengan al menos un sí aparecen aquí con su contacto.",
+      "En el detalle de cada opción, junto a tu calificación, marca ¿Llamamos? Sí/No. Las que tengan al menos un sí aparecen aquí.",
       "cola","Ir a mi cola");
-  } else {
-    html += '<div class="grid">' + yes.map(function(p){ return card(p,{}); }).join("") + '</div>';
-  }
+  } else html += rows(yes,false);
   return html;
+}
+function renderView(){
+  var el = document.getElementById("view");
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.setAttribute("aria-selected", t.getAttribute("data-view")===view ? "true":"false");
+  });
+  if(detailId){
+    var p = PROPS.filter(function(x){return x.id===detailId;})[0];
+    if(p){ el.innerHTML = detailCard(p); return; }
+    detailId = null;
+  }
+  if(view === "radar") el.innerHTML = viewRadar();
+  else if(view === "zonas") el.innerHTML = viewZonas();
+  else if(view === "cola") el.innerHTML = viewCola();
+  else if(view === "favoritos") el.innerHTML = viewFavoritos();
+  else el.innerHTML = viewLlamamos();
 }
 function renderAll(){ renderDash(); renderView(); }
 
@@ -843,19 +932,35 @@ function loadSheet(){
     });
 }
 
+
 /* ================= Eventos ================= */
 document.getElementById("btnJaime").addEventListener("click", function(){ setPerson("Jaime", true); });
 document.getElementById("btnJennifer").addEventListener("click", function(){ setPerson("Jennifer", true); });
 document.getElementById("sendBtn").addEventListener("click", sendRatings);
 document.getElementById("toastUndo").addEventListener("click", undo);
 document.querySelectorAll(".tab").forEach(function(t){
-  t.addEventListener("click", function(){ view = t.getAttribute("data-view"); renderView(); });
+  t.addEventListener("click", function(){ view = t.getAttribute("data-view"); detailId = null; renderView(); });
 });
 document.getElementById("view").addEventListener("click", function(e){
   var rateBtn = e.target.closest("[data-rate]");
   if(rateBtn){ rate(rateBtn.getAttribute("data-id"), parseInt(rateBtn.getAttribute("data-rate"),10)); return; }
   var callBtn = e.target.closest("[data-call]");
   if(callBtn){ setCall(callBtn.getAttribute("data-id"), callBtn.getAttribute("data-call")==="si"); return; }
+  var back = e.target.closest("[data-back]");
+  if(back){ detailId = null; renderView();
+    document.querySelector(".tabs").scrollIntoView({behavior:"smooth", block:"start"}); return; }
+  var zoneEntry = e.target.closest("[data-zone-entry]");
+  if(zoneEntry){
+    var z = zoneEntry.getAttribute("data-zone-entry");
+    if(z==="casa"){ filterType="casa"; filterZone="todas"; }
+    else { filterZone=z; filterType="todos"; }
+    view="radar"; detailId=null; renderView();
+    document.querySelector(".tabs").scrollIntoView({behavior:"smooth", block:"start"});
+    return;
+  }
+  var detail = e.target.closest("[data-detail]");
+  if(detail){ detailId = detail.getAttribute("data-detail"); renderView();
+    document.querySelector(".tabs").scrollIntoView({behavior:"smooth", block:"start"}); return; }
   var chip = e.target.closest("[data-filter]");
   if(chip){
     if(chip.getAttribute("data-filter")==="type") filterType = chip.getAttribute("data-value");
@@ -863,7 +968,7 @@ document.getElementById("view").addEventListener("click", function(e){
     renderView(); return;
   }
   var go = e.target.closest("[data-goto]");
-  if(go){ view = go.getAttribute("data-goto"); renderView();
+  if(go){ view = go.getAttribute("data-goto"); detailId=null; renderView();
     document.querySelector(".tabs").scrollIntoView({behavior:"smooth"}); }
 });
 document.getElementById("view").addEventListener("change", function(e){
